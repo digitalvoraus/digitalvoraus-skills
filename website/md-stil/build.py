@@ -209,6 +209,10 @@ def home():
 <section class="sec cream2" id="leistungen"><div class="w">
   {sec_head("02", "Leistungen", "Strategie · ChatGPT Ads · Google Ads &amp; Social Ads")}
   <div class="svc">
+    <article class="rv feat">{ic("spark", "ic big")}<div><p class="kick">Neu</p><h3>ChatGPT Ads (AI Ads)</h3>
+      <p>Ihre Anzeige erscheint in ChatGPT unter einer passenden Antwort, klar als Werbung gekennzeichnet. Sie erreichen Menschen, während sie recherchieren, vergleichen und sich entscheiden. Wir arbeiten bereits mit dem ChatGPT Ads Manager.</p>
+      <ul class="ck two-col"><li>{ic("check")}Beratung: passen AI Ads zu Ihnen?</li><li>{ic("check")}Konto, Tracking und Kampagnen einrichten</li><li>{ic("check")}Anzeigen und Context Hints erstellen</li><li>{ic("check")}Laufend optimieren und auswerten</li></ul>
+      <a class="more" href="ai-ads.html">Mehr über ChatGPT Ads {AR}</a></div></article>
     <article class="rv">{ic("chat", "ic big")}<h3>Online-Marketing-Beratung</h3>
       <p>Die Möglichkeiten wachsen, und damit auch die Fragen: Welche Plattform? Welche Daten? Was macht die KI? Wir behalten den Überblick und entwickeln mit Ihnen eine klare Strategie. Im Kern geht es immer um zwei Fragen:</p>
       <ul class="ck"><li>{ic("check")}Wie gewinnen Sie neue Kund:innen?</li><li>{ic("check")}Wie binden Sie bestehende Kund:innen langfristig?</li></ul>

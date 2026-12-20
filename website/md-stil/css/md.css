@@ -77,7 +77,9 @@ p{margin:0 0 14px}
 .svc{display:grid;grid-template-columns:1fr 1fr;gap:28px}
 .svc article{background:#fff;padding:40px;position:relative;transition:transform .3s,box-shadow .3s}
 .svc article:hover{transform:translateY(-4px);box-shadow:0 26px 50px -32px rgba(23,36,59,.4)}
-.svc .ic.big{margin-bottom:18px}.svc p{color:#2E3A4E}
+.svc .ic.big{margin-bottom:18px}
+.svc .feat{grid-column:1/-1;display:flex;gap:28px;background:var(--navy);color:var(--cream);border-left:5px solid var(--gold)}.svc .feat p{color:#E4E1DA}.svc .feat .kick{color:var(--gold)}.svc .feat .more{color:var(--cream)}.svc .feat .ic.big{flex:none}
+.ck.two-col{display:grid;grid-template-columns:1fr 1fr;gap:0 24px}.svc p{color:#2E3A4E}
 
 /* Referenzen mit Filter */
 .filter{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:30px}
@@ -183,7 +185,7 @@ address{font-style:normal;color:var(--mist);line-height:1.7}address b{color:var(
   body{font-size:16px;padding-bottom:64px}.sec{padding:76px 0}.hero-in{padding:70px 0 60px}.slides{min-height:230px}
   .arr{display:none}.num{font-size:110px;top:-40px}.sh{margin-bottom:40px}
   .pc{grid-template-columns:1fr}.pc img{aspect-ratio:1/1;object-position:center 20%}
-  .news{flex-direction:column;padding:26px}.svc article{padding:28px}
+  .news,.svc .feat{flex-direction:column;padding:26px}.ck.two-col{grid-template-columns:1fr}.svc article{padding:28px}
   .refs{grid-template-columns:repeat(2,1fr);gap:10px}.prices,.prices.five,.grid3,.adv,.steps{grid-template-columns:1fr}
   .two{grid-template-columns:1fr}.f{padding:26px 20px}.ft-in{grid-template-columns:1fr}.dl div{grid-template-columns:1fr;gap:2px}
   .mbar{display:grid;grid-template-columns:auto 1fr;position:fixed;left:0;right:0;bottom:0;z-index:50;background:var(--navy);box-shadow:0 -8px 24px rgba(0,0,0,.2)}
