@@ -54,7 +54,7 @@ def page(file, title, desc, body, ld=None, hero=""):
 <a class="skip" href="#inhalt">Zum Inhalt springen</a>
 {hero}
 <header class="nav" id="nav"><div class="w nav-in">
-  <a class="logo" href="index.html" aria-label="digital voraus Startseite"><img src="img/logo.png" alt="digital voraus" width="150" height="46"></a>
+  <a class="logo" href="index.html" aria-label="digital voraus Startseite">{logo_svg()}</a>
   <nav class="links" aria-label="Hauptmenü">{nav}</nav>
   <a class="tel" href="{TEL_HREF}">{ic("phone")}<span>{TEL}</span></a>
   <button class="burger" aria-label="Menü" aria-expanded="false"><span></span><span></span></button>
@@ -63,7 +63,7 @@ def page(file, title, desc, body, ld=None, hero=""):
 {body}
 </main>
 <footer class="ft"><div class="w ft-in">
-  <div><img src="img/logo-footer.png" alt="digital voraus" width="170" height="52" loading="lazy">
+  <div>{logo_svg("#F7F3EC", "lg ftl")}
     <p>Online-Marketing &amp; KI-gestützte Werbung im digitalen Raum. Persönlich aus Wien.</p>
     <p class="ftc"><a href="{TEL_HREF}">{TEL}</a><br><a href="mailto:{MAIL}">{MAIL}</a></p></div>
   <div><h4>Google Ads</h4><a href="index.html#leistungen">Google Partner</a><a href="index.html#leistungen">Konzeption &amp; Strategie</a><a href="index.html#leistungen">KI-gestützte Anzeigen</a><a href="index.html#leistungen">Laufende Optimierung</a><a href="index.html#leistungen">Monitoring</a></div>
@@ -77,6 +77,14 @@ def page(file, title, desc, body, ld=None, hero=""):
 </body>
 </html>'''
     (ROOT / file).write_text(html, encoding="utf-8")
+
+
+def logo_svg(text="#17243B", cls="lg"):
+    """Logo als Vektor: scharf in jeder Größe, Farbe je nach Hintergrund."""
+    return (f'<svg class="{cls}" viewBox="0 0 232 112" role="img" aria-label="digital voraus">'
+            f'<g fill="{text}" font-family="Arial,Helvetica,\'Liberation Sans\',sans-serif" font-weight="700" font-size="52" letter-spacing="-1.6">'
+            '<text x="0" y="44">digital</text><text x="0" y="100">voraus</text></g>'
+            '<path class="la" d="M187 101 221 67M197 64h27v27" fill="none" stroke="#C3A16A" stroke-width="9" stroke-linecap="square"/></svg>')
 
 
 def sec_head(num, title, label, sub=""):
@@ -94,7 +102,7 @@ DATA_BG = '''<svg class="databg" viewBox="0 0 1200 600" preserveAspectRatio="xMi
   <g fill="none" stroke="currentColor" stroke-width="2">
     <path class="dl" d="M120 470 190 400 230 430 300 350 350 360 410 290 470 300" />
     <path d="M120 520H520" opacity=".5"/>
-    <circle class="dn" cx="590" cy="130" r="62" stroke-width="26" stroke-dasharray="290 400"/>
+    <circle class="dn" cx="110" cy="110" r="62" stroke-width="26" stroke-dasharray="290 400"/>
     <path class="dl" d="M780 190 880 70H1060"/>
     <circle cx="200" cy="300" r="52" opacity=".6"/><circle cx="200" cy="300" r="38" opacity=".35"/>
     <path d="M880 330H1080" opacity=".6"/><path d="M760 470H980" stroke-width="8" opacity=".5"/><path class="bar" d="M760 470H880" stroke-width="8"/>
@@ -109,11 +117,12 @@ DATA_BG = '''<svg class="databg" viewBox="0 0 1200 600" preserveAspectRatio="xMi
 
 def hero():
     slides = "".join(f'''<div class="slide{' on' if i == 0 else ''}" role="group" aria-roledescription="Folie" aria-label="{i+1} von {len(SLIDES)}">
-      <p class="k">{k}</p><h1 class="big">{t}</h1><p class="sub">{s}</p></div>''' for i, (t, s, k) in enumerate(SLIDES))
+      <p class="k">{k}</p><h1 class="big">{t}</h1><p class="hsub">{s}</p></div>''' for i, (t, s, k) in enumerate(SLIDES))
     dots = "".join(f'<button aria-label="Folie {i+1}"{" aria-current=\"true\"" if i == 0 else ""}></button>' for i in range(len(SLIDES)))
     return f'''<section class="hero" id="start" aria-roledescription="Karussell" aria-label="Unsere Leistungen">
   {DATA_BG}
   <div class="w hero-in">
+    {logo_svg("#F7F3EC", "lg hlogo")}
     <p class="tag">Online-Marketing &amp; KI-gestützte Werbung im digitalen Raum</p>
     <div class="slides" aria-live="polite">{slides}</div>
     <div class="hero-cta"><a class="btn" href="#kontakt">Kostenloses 10-Minuten-Gespräch {AR}</a><a class="btn ghost" href="{TEL_HREF}">{ic("phone")}{TEL}</a></div>
@@ -369,7 +378,8 @@ def home():
 # ------------------------------------------------------------ Unterseiten-Kopf
 def subhero(kicker, title, it, sub, cta="#kontakt", cta_t="Kostenloses Vorgespräch"):
     return f'''<section class="hero sub">{DATA_BG}<div class="w hero-in">
-  <p class="tag">{kicker}</p><h1 class="big">{title} <i>{it}</i></h1><p class="sub">{sub}</p>
+  {logo_svg("#F7F3EC", "lg hlogo sm")}
+  <p class="tag">{kicker}</p><h1 class="big">{title} <i>{it}</i></h1><p class="hsub">{sub}</p>
   <div class="hero-cta"><a class="btn" href="{cta}">{cta_t} {AR}</a><a class="btn ghost" href="{TEL_HREF}">{ic("phone")}{TEL}</a></div>
 </div></section>'''
 
