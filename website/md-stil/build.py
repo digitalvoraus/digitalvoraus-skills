@@ -70,7 +70,7 @@ def page(file, title, desc, body, ld=None, hero=""):
   <div><h4>Social &amp; AI Ads</h4><a href="index.html#leistungen">Social Ads Strategie</a><a href="index.html#leistungen">Umsetzung &amp; Betreuung</a><a href="ai-ads.html">AI Ads in ChatGPT</a><a href="ai-ads.html#preise">AI Ads Pakete</a><a href="ai-ads.html#leistungen">Tracking</a></div>
   <div><h4>Workshops</h4><a href="workshops.html#angebot">Kostenloses Vorgespräch</a><a href="workshops.html#angebot">Social Media Einstieg</a><a href="workshops.html#angebot">Basis-Workshop</a><a href="workshops.html#preise">Follow-Up</a><a href="workshops.html#preise">1:1 Coaching</a></div>
 </div>
-<div class="w ft-b"><span>© 2026 digital voraus · MD/Mediadesignerin e.U.</span><span><a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a></span></div></footer>
+<div class="w ft-b"><span>© 2026 digital voraus e.U.</span><span><a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a></span></div></footer>
 <div class="mbar"><a href="{TEL_HREF}">{ic("phone")}Anrufen</a><a href="#kontakt" class="go">Kostenloses Erstgespräch</a></div>
 <div class="vbadge">Entwurf · Variante MD-Stil</div>
 <script src="js/md.js" defer></script>
@@ -141,7 +141,7 @@ def kontakt(num="08", chips=("AI Ads", "Google Ads", "Social Ads", "Workshop", "
     <div class="kinfo rv">
       <p class="lead">Ein kurzer Anruf oder zwei Zeilen genügen. <b>Sonja oder Andreas</b> melden sich persönlich bei Ihnen.</p>
       <div class="direct"><a href="{TEL_HREF}">{ic("phone")}{TEL}</a><a href="mailto:{MAIL}">{ic("mail")}{MAIL}</a></div>
-      <address><b>digital voraus</b><br>MD/Mediadesignerin e.U.<br>Sonja Hagen<br>Hasnerstraße 124A/5/18<br>1160 Wien, Österreich</address>
+      <address><b>digital voraus e.U.</b><br>Sonja Hagen<br>Hasnerstraße 124A/5/18<br>1160 Wien, Österreich</address>
       <img class="gp" src="img/google-partner.jpg" alt="Google Partner" width="110" height="105" loading="lazy">
     </div>
     <form class="f rv" id="rf" novalidate>
@@ -255,7 +255,7 @@ def report():
 
 # ------------------------------------------------------------ Startseite
 ORG = {"@context": "https://schema.org", "@type": "ProfessionalService", "@id": DOMAIN + "/#org", "name": "digital voraus",
-       "alternateName": "MD/Mediadesignerin", "foundingDate": "2026", "url": DOMAIN + "/", "logo": DOMAIN + "/img/logo.png",
+       "legalName": "digital voraus e.U.", "alternateName": "Mediadesignerin", "foundingDate": "2026", "url": DOMAIN + "/", "logo": DOMAIN + "/img/logo.png",
        "email": MAIL, "telephone": TEL, "slogan": "Neue Wege. Klare Ziele. Digital voraus.",
        "address": {"@type": "PostalAddress", "streetAddress": "Hasnerstraße 124A/5/18", "postalCode": "1160", "addressLocality": "Wien", "addressCountry": "AT"},
        "areaServed": ["AT", "DE"], "knowsAbout": ["Google Ads", "ChatGPT Ads", "AI Ads", "Social Ads", "Meta Ads", "LinkedIn Ads", "Tracking", "Social Media Workshops"],
@@ -513,10 +513,10 @@ def workshops():
 # ------------------------------------------------------------ Rechtliches
 def legal(file, title, inner):
     body = f'<section class="sec legal"><div class="w"><div class="sh"><h2>{title}</h2></div>{inner}</div></section>'
-    page(file, f"{title} – digital voraus", f"{title} von digital voraus / MD/Mediadesignerin e.U., Wien.", body)
+    page(file, f"{title} – digital voraus", f"{title} von digital voraus e.U., Wien.", body)
 
 def impressum():
-    rows = [("Unternehmen", "MD/Mediadesignerin e.U., Geschäftsauftritt: digital voraus"), ("Inhaberin", "Sonja Hagen"), ("Rechtsform", "Eingetragenes Einzelunternehmen"),
+    rows = [("Unternehmen", "digital voraus e.U."), ("Inhaberin", "Sonja Hagen"), ("Rechtsform", "Eingetragenes Einzelunternehmen"),
             ("Anschrift", "Hasnerstraße 124A/5/18, 1160 Wien, Österreich"), ("Telefon", f'<a href="{TEL_HREF}">{TEL}</a>'), ("E-Mail", f'<a href="mailto:{MAIL}">{MAIL}</a>'),
             ("Firmenbuch", "FN 340354x, Handelsgericht Wien"), ("UID-Nummer", "ATU056449613"), ("GISA-Zahl", "268 18641"),
             ("Unternehmensgegenstand", "Multimedia-Agentur / Online-Marketing"), ("Kammer", "Wirtschaftskammer Wien, Fachgruppe Werbung und Marktkommunikation"),

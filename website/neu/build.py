@@ -25,7 +25,7 @@ ORG = {
     "@id": DOMAIN + "/#org",
     "name": "digital voraus",
     "foundingDate": "2026",
-    "legalName": "MD/Mediadesignerin e.U.",
+    "legalName": "digital voraus e.U.",
     "url": DOMAIN + "/",
     "logo": DOMAIN + "/img/logo.png",
     "slogan": "Neue Wege. Klare Ziele. Digital voraus.",
@@ -110,7 +110,7 @@ def page(file, title, desc, body, active=None):
     <p>Online-Marketing.<br>Klar. Messbar. Erfahren.</p>
     <p class="r"><a href="mailto:{MAIL}">{MAIL}</a><br><a href="{TEL_HREF}">{TEL}</a><br>Persönlich aus Wien.</p>
   </div>
-  <div class="bot"><span>© 2026 digital voraus</span><span><a href="fakten.html">Fakten auf einen Blick</a><a href="kontakt.html">Kontakt</a><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></span></div>
+  <div class="bot"><span>© 2026 digital voraus e.U.</span><span><a href="fakten.html">Fakten auf einen Blick</a><a href="kontakt.html">Kontakt</a><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></span></div>
 </div></footer>
 <nav class="mbar" aria-label="Schnellkontakt"><a class="tel" href="{TEL_HREF}">{ic("phone")}Anrufen</a><a class="go" href="index.html#erstgespraech">Rückruf anfordern</a></nav>
 <span class="vbadge">Entwurf · neue Version</span>
@@ -357,7 +357,7 @@ def kontakt_neu():
 # ------------------------------------------------------------ Fakten auf einen Blick (für Menschen und KI)
 FAKTEN = [
     ("Unternehmen", [
-        ("Name", "digital voraus (Geschäftsauftritt der MD/Mediadesignerin e.U., früher „Mediadesignerin“)"),
+        ("Name", "digital voraus e.U. (früher „MD/Mediadesignerin“)"),
         ("Was wir machen", "Online-Werbung für Unternehmen: AI Ads in ChatGPT, Google Ads, Social Ads und Erfolgsmessung."),
         ("Standort", "Hasnerstraße 124A/5/18, 1160 Wien, Österreich"),
         ("Für wen", "Unternehmen in Österreich und Deutschland, z. B. Hotels, Handwerksbetriebe, Dienstleister und Onlineshops."),
@@ -466,6 +466,13 @@ if __name__ == "__main__":
     subpage(o.ueber, "ueber-uns.html")
     kontakt_neu()
     subpage(o.impressum, "impressum.html")
+    imp = HERE / "impressum.html"
+    t = imp.read_text(encoding="utf-8")
+    for a, b in [("digital voraus ist ein Geschäftsauftritt von<br>MD/Mediadesignerin e.U.", "Firmenname: digital voraus e.U.<br>früher MD/Mediadesignerin e.U."),
+                 ("MD/Mediadesignerin e. U.", "digital voraus e.U."), ("digital voraus / MD/Mediadesignerin e.U.", "digital voraus e.U."),
+                 ("Impressum von digital voraus / MD/Mediadesignerin e.U., Wien.", "Impressum von digital voraus e.U., Wien.")]:
+        t = t.replace(a, b)
+    imp.write_text(t, encoding="utf-8")
     subpage(o.datenschutz, "datenschutz.html")
     fakten()
     (HERE / "llms.txt").write_text(LLMS, encoding="utf-8")
