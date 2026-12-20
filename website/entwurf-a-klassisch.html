@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>digital voraus – Entwurf A: Klassisch dunkel</title>
+<meta name="claude:search" content="Website-Entwurf für eine Online-Marketing-Agentur für AI Ads, Google Ads und Social Ads. Dunkler Hintergrund, goldene Akzente, große Headlines mit kursivem Akzentwort. Besucher lesen einfache Erklärungen der Leistungen und buchen ein kostenloses 10-Minuten-Erstgespräch über ein kurzes Formular.">
+<style>
+:root{color-scheme:dark;--bg:#111110;--bg2:#1b1a18;--ink:#F7F3EC;--mut:#b9b2a6;--gold:#C3A16A;--line:#2e2c28}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Arial,Helvetica,sans-serif;overflow-x:clip}
+a{color:inherit}
+em,.acc{font-family:Georgia,"Times New Roman",serif;font-style:italic;color:var(--gold);font-weight:400}
+h1,h2,h3{font-weight:700;margin:0}
+h1{font-size:clamp(44px,8vw,92px);line-height:1.04;letter-spacing:-.026em}
+h2{font-size:clamp(34px,5vw,56px);line-height:1.05;letter-spacing:-.02em}
+h3{font-size:21px;line-height:1.25}
+p{margin:0}
+.w{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+header{position:sticky;top:0;z-index:10;background:rgba(17,17,16,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header .w{display:flex;align-items:center;gap:24px;height:72px}
+.logo{display:flex;align-items:center;text-decoration:none}
+.logo svg{height:40px;width:auto}
+nav{display:flex;gap:22px;margin-left:auto;font-size:15px}
+nav a{text-decoration:none;color:var(--mut)}nav a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 24px;border-radius:999px;background:var(--gold);color:#111;font-weight:700;text-decoration:none;border:0;font-size:16px;cursor:pointer}
+.btn:hover{background:#d4b47f}
+.btn.o{background:transparent;color:var(--ink);border:1px solid #4a463f}
+.btn:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+@media(max-width:860px){nav{display:none}header .btn{margin-left:auto;padding:0 16px;font-size:15px}}
+.hero{padding:clamp(48px,9vw,120px) 0 clamp(56px,8vw,100px);position:relative}
+.hero .w{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:48px;align-items:center}
+.hero p.lead{font-size:clamp(18px,2vw,21px);color:var(--mut);max-width:34em;margin:28px 0 36px}
+.cta{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.small{font-size:14px;color:var(--mut)}
+.art{aspect-ratio:1;position:relative;border-radius:28px;background:radial-gradient(circle at 70% 30%,#3a3123,#161512 70%);overflow:hidden;border:1px solid var(--line)}
+.art svg{position:absolute;inset:0;width:100%;height:100%}
+.art .path{stroke-dasharray:900;stroke-dashoffset:900;animation:draw 2.4s .3s ease-out forwards}
+.art .head{opacity:0;animation:pop .5s 2.4s forwards}
+.chip{position:absolute;background:#F7F3EC;color:#111;border-radius:14px;padding:10px 14px;font-size:14px;font-weight:700;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.chip span{display:block;font-weight:400;font-size:12px;color:#555}
+@keyframes draw{to{stroke-dashoffset:0}}@keyframes pop{to{opacity:1}}
+@media(max-width:860px){.hero .w{grid-template-columns:minmax(0,1fr)}.art{max-width:460px}}
+section{padding:clamp(64px,9vw,112px) 0}
+.alt{background:var(--bg2)}
+.intro{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px;align-items:end;margin-bottom:48px}
+.intro p{max-width:30em;color:var(--mut)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:20px}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:22px;padding:30px;display:flex;flex-direction:column;gap:14px}
+.alt .card{background:#141412}
+.card .ic{width:48px;height:48px;border-radius:14px;background:rgba(195,161,106,.14);display:grid;place-items:center}
+.card .ic svg{width:26px;height:26px;stroke:var(--gold);fill:none;stroke-width:2}
+.card p{color:var(--mut);font-size:16px}
+.card .ex{font-size:14px;color:var(--ink);border-top:1px solid var(--line);padding-top:14px;margin-top:auto}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:0;border-top:1px solid var(--line)}
+.step{padding:28px 24px 8px 0;border-right:1px solid var(--line);margin-right:24px}
+.step:last-child{border-right:0}
+.step b{display:block;font-family:Georgia,serif;font-style:italic;color:var(--gold);font-size:44px;font-weight:400;line-height:1}
+.step h3{margin:14px 0 8px}.step p{color:var(--mut);font-size:16px}
+@media(max-width:600px){.step{border-right:0;border-bottom:1px solid var(--line);margin-right:0;padding-bottom:24px}}
+.why{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:start}
+.why ul{list-style:none;padding:0;margin:0;display:grid;gap:18px}
+.why li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;font-size:18px}
+.why li svg{width:24px;height:24px;stroke:var(--gold);fill:none;stroke-width:2.4;margin-top:3px}
+.why li span{color:var(--mut);display:block;font-size:16px}
+@media(max-width:860px){.why{grid-template-columns:minmax(0,1fr)}}
+details{border-bottom:1px solid var(--line);padding:20px 0}
+summary{cursor:pointer;font-weight:700;font-size:19px;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::after{content:"+";color:var(--gold);font-size:26px;line-height:1}
+details[open] summary::after{content:"–"}
+details p{color:var(--mut);margin-top:12px;max-width:44em}
+.contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:56px}
+.contact .ways{display:grid;gap:14px;margin-top:32px}
+.way{display:flex;gap:16px;align-items:center;padding:18px 20px;border:1px solid var(--line);border-radius:18px;text-decoration:none}
+.way svg{width:26px;height:26px;stroke:var(--gold);fill:none;stroke-width:2;flex:none}
+.way b{display:block}.way span{color:var(--mut);font-size:15px}
+form{background:var(--bg);border:1px solid var(--line);border-radius:26px;padding:clamp(22px,4vw,40px);display:grid;gap:16px}
+label{font-size:14px;color:var(--mut);display:grid;gap:6px}
+input,textarea{font:inherit;font-size:16px;color:var(--ink);background:#1d1c19;border:1px solid #3a3731;border-radius:12px;padding:14px;min-height:50px;width:100%}
+textarea{min-height:96px;resize:vertical}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+@media(max-width:600px){.two{grid-template-columns:minmax(0,1fr)}}
+.ok{display:none;background:rgba(195,161,106,.14);border:1px solid var(--gold);border-radius:14px;padding:16px}
+@media(max-width:860px){.contact{grid-template-columns:minmax(0,1fr)}}
+footer{border-top:1px solid var(--line);padding:40px 0 100px;color:var(--mut);font-size:14px}
+footer .w{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;align-items:center}
+.fab{position:fixed;right:18px;bottom:18px;z-index:20;box-shadow:0 12px 30px rgba(0,0,0,.5)}
+.note{font-size:13px;color:#8a847a;margin-top:10px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}.art .path{stroke-dashoffset:0}.art .head{opacity:1}}
+</style>
+</head>
+<body>
+<header><div class="w">
+  <a class="logo" href="#top" aria-label="digital voraus Startseite"><svg viewBox="0 0 150 56" role="img" aria-label="digital voraus"><text x="0" y="24" fill="#F7F3EC" font-family="Arial" font-weight="700" font-size="24" letter-spacing="-1">digital</text><text x="0" y="50" fill="#F7F3EC" font-family="Arial" font-weight="700" font-size="24" letter-spacing="-1">voraus</text><path d="M100 46 L132 14 M114 14 H132 V32" stroke="#C3A16A" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  <nav><a href="#leistungen">Leistungen</a><a href="#ablauf">So arbeiten wir</a><a href="#faq">Fragen</a><a href="#kontakt">Kontakt</a></nav>
+  <a class="btn" href="#kontakt">Erstgespräch buchen</a>
+</div></header>
+
+<main id="top">
+<section class="hero"><div class="w">
+  <div>
+    <h1>Neue Wege. Klare Ziele. Digital <em>voraus.</em></h1>
+    <p class="lead">Wir bringen Ihre Werbung dorthin, wo Ihre Kunden heute suchen: in Google, auf Social Media und neu auch in ChatGPT. Verständlich erklärt, sauber umgesetzt, jeden Monat messbar.</p>
+    <div class="cta"><a class="btn" href="#kontakt">Kostenloses 10-Min-Gespräch</a><a class="btn o" href="#leistungen">Leistungen ansehen</a></div>
+    <p class="small" style="margin-top:18px">Unverbindlich · ohne Vorbereitung · schnelle Rückmeldung</p>
+  </div>
+  <div class="art" aria-hidden="true">
+    <svg viewBox="0 0 400 400"><g stroke="#2e2c28"><path d="M40 80H360M40 160H360M40 240H360M40 320H360"/></g>
+      <path class="path" d="M50 330 C120 320 140 260 190 250 S260 200 280 150 S330 80 345 70" stroke="#C3A16A" stroke-width="6" fill="none" stroke-linecap="round"/>
+      <path class="head" d="M318 62 L350 66 L344 98" stroke="#C3A16A" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <div class="chip" style="left:8%;top:12%">Google Ads<span>gefunden werden</span></div>
+    <div class="chip" style="right:8%;top:44%">AI Ads<span>in ChatGPT sichtbar</span></div>
+    <div class="chip" style="left:12%;bottom:12%">Social Ads<span>Instagram · Facebook · LinkedIn</span></div>
+  </div>
+</div></section>
+
+<section class="alt" id="leistungen"><div class="w">
+  <div class="intro"><h2>Was wir für Sie <em>tun</em></h2><p>Kein Fachchinesisch. Hier steht in einem Satz, was jede Leistung bringt.</p></div>
+  <div class="grid" id="svc"></div>
+</div></section>
+
+<section id="ablauf"><div class="w">
+  <div class="intro"><h2>In 4 Schritten zur <em>Kampagne</em></h2><p>Vom ersten Gespräch bis zum Start dauert es rund 30 Tage.</p></div>
+  <div class="steps" id="steps"></div>
+</div></section>
+
+<section class="alt"><div class="w why">
+  <div><h2>Warum digital <em>voraus?</em></h2><p class="small" style="margin-top:20px;font-size:17px">Wir arbeiten mit den Werbemöglichkeiten von morgen und erklären Ihnen dabei jeden Schritt.</p></div>
+  <ul id="why"></ul>
+</div></section>
+
+<section id="faq"><div class="w" style="max-width:900px">
+  <h2 style="margin-bottom:24px">Häufige <em>Fragen</em></h2>
+  <div id="faqs"></div>
+</div></section>
+
+<section class="alt" id="kontakt"><div class="w contact">
+  <div>
+    <h2>Sprechen wir <em>10 Minuten.</em></h2>
+    <p class="small" style="font-size:18px;margin-top:20px">Sie erzählen kurz, was Sie verkaufen und an wen. Wir sagen Ihnen ehrlich, welche Werbung für Sie Sinn ergibt. Kostenlos.</p>
+    <div class="ways">
+      <a class="way" href="#kontakt"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-3 2a11 11 0 0 0 5 5l2-3 5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><div><b>Anrufen</b><span>Telefonnummer folgt</span></div></a>
+      <a class="way" href="#kontakt"><svg viewBox="0 0 24 24"><path d="M4 6h16v12H4z"/><path d="m4 7 8 6 8-6"/></svg><div><b>E-Mail schreiben</b><span>E-Mail-Adresse folgt</span></div></a>
+      <a class="way" href="https://www.linkedin.com/company/digitalvoraus"><svg viewBox="0 0 24 24"><path d="M4 9h4v11H4zM6 4v.01M10 20v-6a3 3 0 0 1 6 0v6M10 9v11M16 20h4v-6a5 5 0 0 0-6-4"/></svg><div><b>LinkedIn</b><span>linkedin.com/company/digitalvoraus</span></div></a>
+    </div>
+  </div>
+  <form id="f" novalidate>
+    <h3>Rückruf anfordern</h3>
+    <div class="two"><label>Name<input id="name" required autocomplete="name"></label><label>Firma<input id="firma" autocomplete="organization"></label></div>
+    <label>Telefon oder E-Mail<input id="erreich" required></label>
+    <label>Worum geht es? (optional)<textarea id="msg" placeholder="z. B. Wir möchten mehr Anfragen über Google bekommen."></textarea></label>
+    <button class="btn" type="submit">Kostenloses Gespräch anfragen</button>
+    <div class="ok" id="ok" role="status">Danke! Im fertigen Auftritt geht Ihre Anfrage jetzt direkt an digital voraus. In diesem Entwurf ist das Formular noch nicht verbunden.</div>
+    <p class="note">Entwurf: Formular, Telefon und E-Mail werden beim Livegang angebunden.</p>
+  </form>
+</div></section>
+</main>
+
+<footer><div class="w"><span>© 2026 digital voraus · Neue Wege. Klare Ziele. Digital voraus.</span><span><a href="#top">Impressum</a> · <a href="#top">Datenschutz</a></span></div>
+<div class="w"><p class="note">Entwurf A · Logo als Platzhalter nachgebaut, wird durch die Originaldatei ersetzt.</p></div></footer>
+<a class="btn fab" href="#kontakt" id="fab">10-Min-Gespräch</a>
+
+<script>
+{
+const ic={
+ai:'<path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><rect x="7" y="7" width="10" height="10" rx="3"/><path d="M10 12h4"/>',
+g:'<circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5"/>',
+s:'<rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/>',
+st:'<path d="M4 19V5M4 19h16"/><path d="m7 15 4-4 3 3 5-6"/>',
+k:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r=".5"/>'
+};
+const svc=[
+['ai','AI Ads (ChatGPT)','Immer mehr Menschen fragen ChatGPT statt Google. Wir sorgen dafür, dass Ihr Angebot dort als Anzeige auftaucht.','Beispiel: Jemand fragt „Welcher Steuerberater in meiner Nähe?“ und sieht Sie.'],
+['g','Google Ads','Ihre Anzeige erscheint genau dann, wenn jemand nach Ihrem Angebot sucht. Sie zahlen nur, wenn geklickt wird.','Beispiel: „Badsanierung + Ihre Stadt“ – Ihre Firma steht ganz oben.'],
+['s','Social Ads','Werbung auf Instagram, Facebook und LinkedIn, die genau Ihre Zielgruppe erreicht, auch wenn sie noch nicht sucht.','Beispiel: Ein Video zeigt Ihr Produkt Menschen, die sich dafür interessieren.'],
+['st','Online-Marketing-Strategie','Wir klären gemeinsam: Wo sind Ihre Kunden, welcher Kanal lohnt sich, wie viel Budget ist sinnvoll?','Ergebnis: ein klarer Plan statt Ausprobieren.'],
+['k','Kampagnenmanagement','Wir betreuen Ihre Kampagnen laufend, optimieren jede Woche und zeigen Ihnen monatlich, was es gebracht hat.','Betreuung über 4, 6 oder 12 Monate.']
+];
+document.getElementById('svc').innerHTML=svc.map(([i,t,d,e])=>`<article class="card"><div class="ic"><svg viewBox="0 0 24 24">${ic[i]}</svg></div><h3>${t}</h3><p>${d}</p><p class="ex">${e}</p></article>`).join('');
+const steps=[['10-Min-Gespräch','Kostenlos. Sie erzählen, wir hören zu und nennen erste Chancen.'],['Strategie & Angebot','Klarer Plan mit Zielen, Maßnahmen und Preis. Werbebudget getrennt ausgewiesen.'],['Aufbau & Freigabe','Zielgruppen, Tracking, Anzeigen. Sie geben alles frei, bevor es live geht.'],['Start & Reporting','Kampagne läuft. Jeden Monat ein verständlicher Bericht mit nächsten Schritten.']];
+document.getElementById('steps').innerHTML=steps.map(([t,d],n)=>`<div class="step"><b>${n+1}</b><h3>${t}</h3><p>${d}</p></div>`).join('');
+const why=[['Werbung von morgen','AI Ads in ChatGPT gehören bei uns schon heute zum Angebot.'],['Einfach erklärt','Sie verstehen jederzeit, was passiert und warum.'],['Volle Transparenz','Werbebudget und Honorar sind immer getrennt.'],['Messbar','Monatliches Reporting mit klaren Zahlen statt Bauchgefühl.'],['Persönlich','Andreas und Sonja betreuen Sie direkt, ohne Callcenter.']];
+const ck='<svg viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg>';
+document.getElementById('why').innerHTML=why.map(([t,d])=>`<li>${ck}<div>${t}<span>${d}</span></div></li>`).join('');
+const faq=[['Was kostet das Erstgespräch?','Nichts. Die 10 Minuten sind kostenlos und unverbindlich.'],['Wie viel Werbebudget brauche ich?','Das hängt von Branche und Ziel ab. Im Gespräch nennen wir Ihnen eine realistische Größenordnung. Das Werbebudget zahlen Sie direkt an Google oder Meta, getrennt von unserem Honorar.'],['Wie lange läuft eine Zusammenarbeit?','Wir betreuen Kampagnen 4, 6 oder 12 Monate. Je länger, desto günstiger der Monatspreis und desto besser die Ergebnisse durch Optimierung.'],['Was sind AI Ads genau?','Anzeigen, die in Antworten von KI-Assistenten wie ChatGPT erscheinen. Ein neuer Kanal, auf dem noch wenig Konkurrenz ist.'],['Wann sehe ich erste Ergebnisse?','Die Kampagne startet nach rund drei Wochen. Erste Zahlen sehen Sie im ersten Monatsbericht.']];
+document.getElementById('faqs').innerHTML=faq.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('');
+const f=document.getElementById('f');
+f.addEventListener('submit',e=>{e.preventDefault();const n=document.getElementById('name'),r=document.getElementById('erreich');for(const x of[n,r])x.style.borderColor=x.value.trim()?'':'#e07a5f';if(!n.value.trim()||!r.value.trim())return;document.getElementById('ok').style.display='block';f.reset();});
+const fab=document.getElementById('fab'),k=document.getElementById('kontakt');
+new IntersectionObserver(([en])=>{fab.style.display=en.isIntersecting?'none':''}).observe(k);
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
