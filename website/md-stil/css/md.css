@@ -38,7 +38,7 @@ img{max-width:100%;display:block}a{color:inherit}
 .dots{display:flex;gap:10px;justify-content:center;margin-top:44px}
 .dots button{position:relative;width:54px;height:4px;border:0;background:rgba(247,243,236,.22);cursor:pointer;padding:0;overflow:hidden;border-radius:2px}
 .dots button::after{content:"";position:absolute;inset:0;background:var(--gold);transform:scaleX(0);transform-origin:left}
-.dots button.done::after{transform:none}.dots button.run::after{animation:fill 2.6s linear forwards}
+.dots button.done::after{transform:none}.dots button.run::after{animation:fill 4s linear forwards}
 .hero.paused .dots button.run::after{animation-play-state:paused}
 @keyframes fill{to{transform:none}}
 @media (prefers-reduced-motion:reduce){.dots button[aria-current]::after{transform:none}}
