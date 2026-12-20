@@ -124,7 +124,7 @@ def hero():
 
 
 # ------------------------------------------------------------ Kontakt (Formular schickt per anfrage.php an kontakt@)
-def kontakt(num="06", chips=("AI Ads", "Google Ads", "Social Ads", "Workshop", "Weiß ich noch nicht"), title="Kontakt", label="Noch Fragen? Kommen wir ins Gespräch."):
+def kontakt(num="08", chips=("AI Ads", "Google Ads", "Social Ads", "Workshop", "Weiß ich noch nicht"), title="Kontakt", label="Noch Fragen? Kommen wir ins Gespräch."):
     ch = "".join(f'<button type="button" aria-pressed="false">{c}</button>' for c in chips)
     return f'''<section class="sec dark" id="kontakt"><div class="w">
   {sec_head(num, title, label)}
@@ -183,6 +183,67 @@ def referenzen():
 <div class="refs">{tiles}</div>'''
 
 
+# ------------------------------------------------------------ Beispiel-Anzeigen und Beispielbericht (Musterinhalte)
+def mock_google():
+    return f"""<div class="m-g" aria-label="Beispiel einer Google-Anzeige">
+  <div class="m-bar">{ic("search")}<span>installateur wien notdienst</span></div>
+  <div class="m-res ad"><p class="sp">Gesponsert</p><p class="url"><i>I</i>www.ihre-firma.at</p>
+    <p class="tt">Installateur in Wien: Notdienst rund um die Uhr</p>
+    <p class="ds">In 60 Minuten bei Ihnen. Fixpreis vor Arbeitsbeginn. 4,9 ★ bei Google. Jetzt anrufen!</p>
+    <p class="sl"><span>Rohrbruch</span><span>Heizung</span><span>Preise</span></p>
+    <span class="call">{ic("phone")}Anrufen</span></div>
+  <div class="m-res"><p class="url">www.mitbewerber.at</p><p class="tt dim">Installateur Wien – Startseite</p><p class="ds">Wir sind Ihr Partner für Sanitär …</p></div>
+</div>"""
+
+def mock_insta():
+    return f"""<div class="m-ig" aria-label="Beispiel einer Instagram-Anzeige">
+  <div class="ig-h"><i></i><div><b>ihr_hotel_am_see</b><small>Gesponsert</small></div><span>···</span></div>
+  <div class="ig-img"><svg viewBox="0 0 300 240" aria-hidden="true"><defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F3D9A8"/><stop offset="1" stop-color="#DCEAF0"/></linearGradient></defs>
+    <rect width="300" height="240" fill="url(#sk)"/><circle cx="220" cy="70" r="26" fill="#fff" opacity=".8"/>
+    <path d="M0 150 70 80l50 45 40-35 80 70 60-40v120H0z" fill="#17243B" opacity=".85"/><path d="M0 175h300v65H0z" fill="#5B8FA8"/>
+    <path d="M30 195h60M150 205h90M60 220h50" stroke="#fff" stroke-width="2" opacity=".5"/></svg>
+    <span class="ig-tag">Wochenende ab 189 €</span></div>
+  <div class="ig-cta"><span>Jetzt buchen</span><span>›</span></div>
+  <p class="ig-t"><b>ihr_hotel_am_see</b> Raus aus dem Alltag: 2 Nächte mit Frühstück und Seeblick. Nur noch wenige Termine im Frühling frei 🌿</p>
+</div>"""
+
+def mock_chat():
+    return f"""<div class="m-c" aria-label="Beispiel einer Anzeige in ChatGPT">
+  <p class="q">Welche Steuerberatung in Wien hilft bei einer Firmengründung?</p>
+  <p class="a">Achte bei der Auswahl auf Erfahrung mit Gründungen, transparente Pauschalen und digitale Zusammenarbeit. Hilfreich ist ein kostenloses Erstgespräch …</p>
+  <div class="spons"><small>Gesponsert</small><b>Ihre Steuerberatung</b><span>Gründungspaket: Beratung, Buchhaltung und Jahresabschluss zum Fixpreis.</span><em>Termin vereinbaren ›</em></div>
+</div>"""
+
+KPIS = [("Impressionen", 48210, "", "Wie oft Ihre Anzeigen gezeigt wurden"), ("Klicks", 1932, "", "Menschen, die auf Ihre Website kamen"),
+        ("Anfragen", 87, "", "Anrufe, Formulare und Buchungen"), ("Kosten pro Anfrage", 14.3, " €", "Was eine neue Anfrage gekostet hat")]
+WEEKS = [9, 12, 11, 15, 14, 18, 17, 21]
+
+def report():
+    tiles = "".join(f'<div class="kpi"><span>{n}</span><b class="cu" data-to="{v}" data-suf="{suf}">{v}{suf}</b><small>{d}</small></div>' for n, v, suf, d in KPIS)
+    mx = max(WEEKS); pts = " ".join(f"{20 + i * 60},{170 - v / mx * 140:.0f}" for i, v in enumerate(WEEKS))
+    dots = "".join(f'<circle cx="{20 + i * 60}" cy="{170 - v / mx * 140:.0f}" r="4"/><text x="{20 + i * 60}" y="{160 - v / mx * 140:.0f}">{v}</text>' for i, v in enumerate(WEEKS))
+    ch = [("Google Ads", 52, 11.8), ("Social Ads", 23, 17.4), ("ChatGPT Ads", 12, 19.1)]
+    bars = "".join(f'<div class="cb"><span>{n}</span><div class="track"><i style="--w:{a / 52 * 100:.0f}%"></i></div><b>{a}</b><small>{str(c).replace(".", ",")} € / Anfrage</small></div>' for n, a, c in ch)
+    return f"""<div class="rep rv">
+  <div class="rep-h"><div><p class="kick">Monatsbericht · Beispiel</p><h3>Muster-Firma · März</h3></div><span class="stamp">Musterwerte, keine echten Kundendaten</span></div>
+  <div class="kpis">{tiles}</div>
+  <div class="rep-g">
+    <div class="chart"><p class="ct">Anfragen pro Woche</p>
+      <svg viewBox="0 0 460 190" aria-label="Linie: Anfragen steigen von 9 auf 21 pro Woche"><path d="M20 170H450" class="ax"/><polyline points="{pts}" class="ln"/>{dots}</svg></div>
+    <div class="chart"><p class="ct">Anfragen nach Kanal</p>{bars}</div>
+  </div>
+  <div class="rep-f">
+    <div><b>Was die Zahlen für Sie bedeuten</b><p>87 Anfragen bei 1.243 € Werbebudget: Jede Anfrage hat rund 14 € gekostet. Google bringt die meisten und günstigsten Anfragen, ChatGPT Ads wachsen.</p></div>
+    <div><b>Was wir als Nächstes tun</b><p>Mehr Budget auf die stärksten Google-Suchbegriffe, neue Bilder für Instagram testen, ChatGPT-Anzeigen auf zwei weitere Themen ausweiten.</p></div>
+  </div>
+</div>
+<ul class="rep-why">
+  <li class="rv">{ic("chart", "ic big")}<b>Verständlich statt Fachchinesisch</b><span>Ein Bericht in klaren Worten: was passiert ist, was es gebracht hat, was als Nächstes kommt.</span></li>
+  <li class="rv">{ic("check", "ic big")}<b>Echte Ergebnisse statt Klicks</b><span>Andreas richtet das Tracking so ein, dass Anrufe, Formulare und Buchungen gezählt werden, nicht nur Aufrufe.</span></li>
+  <li class="rv">{ic("users", "ic big")}<b>Persönlich besprochen</b><span>Auf Wunsch gehen wir den Bericht gemeinsam durch, am Telefon oder per Video.</span></li>
+</ul>"""
+
+
 # ------------------------------------------------------------ Startseite
 ORG = {"@context": "https://schema.org", "@type": "ProfessionalService", "@id": DOMAIN + "/#org", "name": "digital voraus",
        "alternateName": "MD/Mediadesignerin", "foundingDate": "2026", "url": DOMAIN + "/", "logo": DOMAIN + "/img/logo.png",
@@ -197,44 +258,93 @@ def home():
 <section class="sec" id="home"><div class="w">
   {sec_head("01", "Home", "Aus Mediadesignerin wird digital voraus.")}
   <div class="cols2">
-    <article class="news rv">{ic("rocket", "ic big")}<div><p class="kick">Neu</p><h3>AI Ads: der nächste Werbekanal für Unternehmen</h3>
-      <p>Neben Google Ads und Social Ads gibt es jetzt Anzeigen in KI-Plattformen. Mit ChatGPT Ads hat OpenAI diesen Kanal auch für Unternehmen in Österreich geöffnet. Wir helfen Ihnen, ihn früh und mit Plan zu nutzen: von der Einrichtung bis zur Auswertung.</p>
-      <a class="more" href="ai-ads.html">Mehr über AI Ads {AR}</a></div></article>
-    <div class="intro rv"><h3>Online-Marketing &amp; KI-gestützte Werbung</h3>
-      <p>Hinter digital voraus stehen Sonja Hagen und Andreas Wukics-Hagen. Was Sonja über 22 Jahre als Mediadesignerin aufgebaut hat, führen wir seit Ende 2026 gemeinsam unter neuem Namen weiter: für kleine und große Unternehmen, persönlich und verständlich erklärt.</p>
-      <ul class="pills"><li>Google Ads</li><li>Social Ads</li><li>AI Ads</li><li>Tracking</li><li>Workshops</li></ul></div>
+    <div class="intro rv"><h3 class="h3big">Mehr Anfragen. <i>Planbar und messbar.</i></h3>
+      <p>Ihre Kund:innen suchen auf Google, scrollen durch Instagram und fragen ChatGPT um Rat. Wir sorgen dafür, dass sie dabei <b>Ihr Unternehmen</b> finden, und zeigen Ihnen jeden Monat schwarz auf weiß, was Ihre Werbung gebracht hat.</p>
+      <p>Hinter digital voraus stehen Sonja Hagen und Andreas Wukics-Hagen. Sonja bringt über 22 Jahre Online-Marketing-Erfahrung als Mediadesignerin mit, seit Ende 2026 arbeiten wir gemeinsam unter neuem Namen.</p>
+      <ul class="pills"><li>Google Ads</li><li>Social Ads</li><li>ChatGPT Ads</li><li>Tracking</li><li>Workshops</li></ul></div>
+    <article class="news rv">{ic("rocket", "ic big")}<div><p class="kick">Neu</p><h3>Werben, wo heute gefragt wird: in ChatGPT</h3>
+      <p>Immer mehr Menschen fragen ChatGPT, bevor sie kaufen oder buchen. Seit 2026 können Unternehmen in Österreich dort werben. Wer jetzt startet, ist sichtbar, bevor es die Konkurrenz ist.</p>
+      <a class="more" href="ai-ads.html">Mehr über ChatGPT Ads {AR}</a></div></article>
   </div>
 </div></section>
 
-<section class="sec cream2" id="leistungen"><div class="w">
-  {sec_head("02", "Leistungen", "Strategie · ChatGPT Ads · Google Ads &amp; Social Ads")}
+<section class="sec cream2" id="nutzen"><div class="w">
+  {sec_head("02", "Ihr Nutzen", "Warum sich Werbung für Sie lohnt.")}
+  <div class="benefits">
+    <article class="rv"><span class="bn">01</span><h3>Gefunden werden, wenn jemand kaufen will</h3><p>Wer „Installateur Wien Notdienst“ sucht, braucht jetzt Hilfe. Ihre Anzeige steht genau in diesem Moment ganz oben.</p></article>
+    <article class="rv"><span class="bn">02</span><h3>Ab dem ersten Tag sichtbar</h3><p>Kein monatelanges Warten wie bei Suchmaschinen-Optimierung. Kampagne live, Anfragen können noch am selben Tag kommen.</p></article>
+    <article class="rv"><span class="bn">03</span><h3>Sie bestimmen das Budget</h3><p>Ob 300 oder 3.000 Euro im Monat: Sie legen fest, was Sie ausgeben, und können es jederzeit anpassen. Bei Google zahlen Sie nur, wenn jemand klickt.</p></article>
+    <article class="rv"><span class="bn">04</span><h3>Genau Ihre Zielgruppe</h3><p>Nur in Ihrer Region, nur zu Ihren Öffnungszeiten, nur für Menschen, die zu Ihrem Angebot passen. Kein Streuverlust wie bei Flyern oder Plakaten.</p></article>
+    <article class="rv"><span class="bn">05</span><h3>Jeder Euro wird messbar</h3><p>Sie sehen, wie viele Anrufe, Anfragen oder Buchungen Ihre Werbung bringt und was eine neue Kundin, ein neuer Kunde kostet.</p></article>
+    <article class="rv"><span class="bn">06</span><h3>Mehr Zeit für Ihr Geschäft</h3><p>Wir kümmern uns um Einrichtung, Texte, Optimierung und Auswertung. Sie bekommen einen verständlichen Bericht und eine persönliche Ansprechperson.</p></article>
+  </div>
+
+  <div class="calc rv" id="rechner">
+    <div class="calc-in">
+      <p class="kick">Rechenbeispiel</p><h3>Was kann Werbung für Sie bringen?</h3>
+      <p class="small">Schieben Sie die Regler. Die Werte sind ein Beispiel, keine Garantie: Klickpreise und Anfragequoten hängen von Branche und Region ab. Ihre echten Zahlen besprechen wir im Erstgespräch.</p>
+      <label>Werbebudget pro Monat <output id="o-b">500 €</output><input type="range" id="c-b" min="100" max="5000" step="50" value="500"></label>
+      <label>Kosten pro Klick <output id="o-k">1,20 €</output><input type="range" id="c-k" min="0.2" max="5" step="0.05" value="1.2"></label>
+      <label>Von 100 Besucher:innen fragen an <output id="o-q">5</output><input type="range" id="c-q" min="1" max="20" step="0.5" value="5"></label>
+      <label>Daraus wird ein Auftrag (von 10 Anfragen) <output id="o-a">3</output><input type="range" id="c-a" min="1" max="10" step="1" value="3"></label>
+      <label>Durchschnittlicher Auftragswert <output id="o-w">400 €</output><input type="range" id="c-w" min="50" max="5000" step="50" value="400"></label>
+    </div>
+    <div class="calc-out" aria-live="polite">
+      <div><span>Besucher:innen auf Ihrer Website</span><b id="r-klicks">417</b></div>
+      <div><span>Anfragen</span><b id="r-anfr">21</b></div>
+      <div><span>Neue Aufträge</span><b id="r-auf">6</b></div>
+      <div><span>Kosten pro Anfrage</span><b id="r-cpa">24 €</b></div>
+      <div class="tot"><span>Möglicher Umsatz pro Monat</span><b id="r-ums">2.400 €</b><em id="r-roi">4,8 € Umsatz pro 1 € Werbung</em></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="sec" id="leistungen"><div class="w">
+  {sec_head("03", "Leistungen", "So sieht Ihre Werbung aus.", "Beispiel-Anzeigen, wie Ihre Kund:innen sie sehen. Inhalte und Firmennamen sind Muster.")}
+  <div class="svc2">
+    <article class="rv">
+      <div class="mock">{mock_google()}</div>
+      <div class="txt"><p class="kick">Google Ads</p><h3>Ganz oben, wenn Kund:innen suchen</h3>
+      <p>Menschen, die auf Google suchen, haben ein konkretes Anliegen. Mit Ihrer Anzeige stehen Sie vor der Konkurrenz und bekommen Anrufe, Anfragen oder Buchungen direkt aus der Suche.</p>
+      <ul class="ck"><li>{ic("check")}Sie zahlen nur, wenn jemand klickt</li><li>{ic("check")}Anruf-Button direkt in der Anzeige</li><li>{ic("check")}Betreut von einer zertifizierten Google Partnerin</li></ul></div>
+    </article>
+    <article class="rv">
+      <div class="mock">{mock_insta()}</div>
+      <div class="txt"><p class="kick">Social Ads</p><h3>Gesehen werden, bevor jemand sucht</h3>
+      <p>Auf Instagram, Facebook und LinkedIn wecken Sie Interesse bei Menschen, die Sie noch nicht kennen, aber genau zu Ihnen passen: nach Region, Alter und Interessen.</p>
+      <ul class="ck"><li>{ic("check")}Bilder und Videos, die auffallen</li><li>{ic("check")}Neue Kund:innen in Ihrer Umgebung</li><li>{ic("check")}Wer Ihre Seite besucht hat, sieht Sie wieder</li></ul></div>
+    </article>
+    <article class="rv">
+      <div class="mock">{mock_chat()}</div>
+      <div class="txt"><p class="kick">ChatGPT Ads · Neu</p><h3>Empfohlen, während Kund:innen fragen</h3>
+      <p>Wer ChatGPT um Rat fragt, steht kurz vor einer Entscheidung. Ihre Anzeige erscheint unter der passenden Antwort, klar als Werbung gekennzeichnet. Noch nutzen das wenige Unternehmen: Ihr Vorsprung.</p>
+      <ul class="ck"><li>{ic("check")}Neuer Kanal mit wenig Konkurrenz</li><li>{ic("check")}Ergänzt Google und Social Ads</li><li>{ic("check")}Wir arbeiten bereits mit dem ChatGPT Ads Manager</li></ul>
+      <a class="more" href="ai-ads.html">Mehr über ChatGPT Ads {AR}</a></div>
+    </article>
+  </div>
   <div class="svc">
-    <article class="rv feat">{ic("spark", "ic big")}<div><p class="kick">Neu</p><h3>ChatGPT Ads (AI Ads)</h3>
-      <p>Ihre Anzeige erscheint in ChatGPT unter einer passenden Antwort, klar als Werbung gekennzeichnet. Sie erreichen Menschen, während sie recherchieren, vergleichen und sich entscheiden. Wir arbeiten bereits mit dem ChatGPT Ads Manager.</p>
-      <ul class="ck two-col"><li>{ic("check")}Beratung: passen AI Ads zu Ihnen?</li><li>{ic("check")}Konto, Tracking und Kampagnen einrichten</li><li>{ic("check")}Anzeigen und Context Hints erstellen</li><li>{ic("check")}Laufend optimieren und auswerten</li></ul>
-      <a class="more" href="ai-ads.html">Mehr über ChatGPT Ads {AR}</a></div></article>
-    <article class="rv">{ic("chat", "ic big")}<h3>Online-Marketing-Beratung</h3>
-      <p>Die Möglichkeiten wachsen, und damit auch die Fragen: Welche Plattform? Welche Daten? Was macht die KI? Wir behalten den Überblick und entwickeln mit Ihnen eine klare Strategie. Im Kern geht es immer um zwei Fragen:</p>
+    <article class="rv">{ic("chat", "ic big")}<h3>Beratung: Welcher Kanal lohnt sich für Sie?</h3>
+      <p>Sie müssen nicht überall werben. Wir schauen gemeinsam auf Ihr Angebot, Ihre Zielgruppe und Ihr Budget und sagen Ihnen ehrlich, wo Ihr Geld am meisten bringt. Im Kern geht es um zwei Fragen:</p>
       <ul class="ck"><li>{ic("check")}Wie gewinnen Sie neue Kund:innen?</li><li>{ic("check")}Wie binden Sie bestehende Kund:innen langfristig?</li></ul>
-      <p>Oft finden wir erste Antworten schon im <a href="#kontakt">kostenlosen Erstgespräch</a>.</p></article>
-    <article class="rv">{ic("search", "ic big")}<h3>Google Ads</h3>
-      <p>Ihre Anzeige erscheint genau dann, wenn jemand nach Ihrem Angebot sucht. Mit passenden Keywords, guter Kampagnenstruktur und KI-gestützter Optimierung, auch mit Formaten wie Performance Max.</p>
-      <p>Sonja Hagen ist <b>zertifizierte Google Partnerin</b>. Wir planen, erstellen, betreuen und optimieren Ihre Kampagnen: transparent und ohne versteckte Kosten.</p></article>
-    <article class="rv">{ic("users", "ic big")}<h3>Social Media Ads</h3>
-      <p>Ihre Postings brauchen mehr Reichweite? Ihre Zielgruppe sieht Sie noch nicht? Wir planen, setzen um und betreuen Ihre Werbung auf Facebook, Instagram und LinkedIn, mit KI-gestütztem Targeting, damit die richtigen Menschen Sie sehen.</p></article>
-    <article class="rv">{ic("board", "ic big")}<h3>Social Media Workshops</h3>
-      <p>Für Unternehmer:innen mit wenig Social-Media-Erfahrung: in einer Kleingruppe mit maximal 3 Personen richten wir Ihre Profile gemeinsam ein. In 4 Stunden sind Sie startklar.</p>
+      <p>Oft gibt es erste Antworten schon im <a href="#kontakt">kostenlosen Erstgespräch</a>.</p></article>
+    <article class="rv">{ic("board", "ic big")}<h3>Workshops: Social Media selbst können</h3>
+      <p>Sie wollen Ihre Kanäle selbst betreuen? In einer Kleingruppe mit maximal 3 Personen richten wir Ihre Profile gemeinsam ein. Nach 4 Stunden haben Sie ein fertiges Profil, Ihr erstes Posting und einen Plan.</p>
       <a class="more" href="workshops.html">Workshops &amp; Preise {AR}</a></article>
   </div>
 </div></section>
 
+<section class="sec dark" id="bericht"><div class="w">
+  {sec_head("04", "Ihr Bericht", "Sie sehen jeden Monat, was Ihre Werbung bringt.")}
+  {report()}
+</div></section>
+
 <section class="sec" id="referenzen"><div class="w">
-  {sec_head("03", "Referenzen", "Ein Auszug unserer Projekte der letzten Jahre.")}
+  {sec_head("05", "Referenzen", "Ein Auszug unserer Projekte der letzten Jahre.")}
   {referenzen()}
 </div></section>
 
 <section class="sec sky" id="ueber-uns"><div class="w">
-  {sec_head("04", "Über uns", "Mit Kopf und Herz bei der Sache.")}
+  {sec_head("06", "Über uns", "Mit Kopf und Herz bei der Sache.")}
   {team()}
   <div class="cols2 how">
     <div class="rv"><h3>Wie wir arbeiten</h3><p>Voller Einsatz für Ihr Online-Marketing. Genauigkeit, Verlässlichkeit und ein hohes Qualitätsbewusstsein prägen unsere tägliche Arbeit. Wir betreuen kleinere und größere Unternehmen, denn jede Aufgabe braucht ihre eigene Lösung.</p></div>
@@ -243,7 +353,7 @@ def home():
 </div></section>
 
 <section class="sec" id="partner"><div class="w">
-  {sec_head("05", "Partner", "Full Service und noch mehr Know-how.")}
+  {sec_head("07", "Partner", "Full Service und noch mehr Know-how.")}
   <div class="partners">
     <article class="rv"><h3>rematic media</h3><p>Webdesign und Programmierung: von der persönlichen Microsite bis zur internationalen Plattform. Websites, die technisch sauber, skalierbar und zukunftssicher gebaut sind.</p></article>
     <article class="rv"><h3>LIFESTYLE TV</h3><p>Professionelle Film- und Videoproduktion. Video ist aus dem Marketing nicht mehr wegzudenken; gemeinsam bekommen Ihre Videos mehr Reichweite und den richtigen Platz in Ihren Kampagnen.</p></article>
@@ -286,7 +396,8 @@ def ai():
   {sec_head("01", "AI Ads", "Werbung in ChatGPT und KI-Plattformen")}
   <div class="cols2">
     <div class="rv"><h3>Was sind AI Ads?</h3><p>AI Ads sind Anzeigen innerhalb von KI-Angeboten. ChatGPT Ads von OpenAI sind das bekannteste Beispiel: Die Anzeige erscheint unter einer passenden Antwort, klar als Werbung gekennzeichnet.</p>
-      <p>Wir helfen Ihnen, früh einzusteigen und AI Ads sinnvoll mit Ihren Google- und Social-Ads-Kampagnen zu verbinden.</p></div>
+      <p>Wir helfen Ihnen, früh einzusteigen und AI Ads sinnvoll mit Ihren Google- und Social-Ads-Kampagnen zu verbinden.</p>
+      <div class="mock solo">{mock_chat()}</div><p class="small">Beispiel-Anzeige, Inhalte sind Muster.</p></div>
     <div class="rv"><h3>Warum jetzt?</h3><p>Google Ads erreicht Menschen, wenn sie einen Begriff suchen. Social Ads erzeugen Aufmerksamkeit. <b>AI Ads erreichen Menschen, während sie recherchieren, vergleichen und sich entscheiden.</b></p>
       <p>AI Ads ersetzen die anderen Kanäle nicht. Sie ergänzen sie um einen neuen Kontaktpunkt.</p></div>
   </div>

@@ -112,3 +112,35 @@
     });
   }
 }
+
+/* ---------- Rechenbeispiel ---------- */
+{
+  const g = id => document.getElementById(id);
+  if (g('c-b')) {
+    const eur = (v, d = 0) => v.toLocaleString('de-AT', { minimumFractionDigits: d, maximumFractionDigits: d }) + ' €';
+    const run = () => {
+      const b = +g('c-b').value, k = +g('c-k').value, q = +g('c-q').value / 100, a = +g('c-a').value / 10, w = +g('c-w').value;
+      g('o-b').value = eur(b); g('o-k').value = eur(k, 2); g('o-q').value = g('c-q').value.replace('.', ','); g('o-a').value = g('c-a').value; g('o-w').value = eur(w);
+      const kl = Math.round(b / k), an = Math.round(kl * q), au = Math.round(an * a), um = au * w;
+      g('r-klicks').textContent = kl.toLocaleString('de-AT'); g('r-anfr').textContent = an.toLocaleString('de-AT'); g('r-auf').textContent = au.toLocaleString('de-AT');
+      g('r-cpa').textContent = an ? eur(b / an) : '–'; g('r-ums').textContent = eur(um);
+      g('r-roi').textContent = (um / b).toLocaleString('de-AT', { maximumFractionDigits: 1 }) + ' € Umsatz pro 1 € Werbung';
+    };
+    document.querySelectorAll('.calc input').forEach(i => i.addEventListener('input', run)); run();
+  }
+  /* Zahlen im Bericht hochzählen */
+  const rep = document.querySelector('.rep');
+  if (rep) {
+    const red = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const fmt = (v, d) => v.toLocaleString('de-AT', { minimumFractionDigits: d, maximumFractionDigits: d });
+    const go = () => rep.querySelectorAll('.cu').forEach(el => {
+      const to = +el.dataset.to, suf = el.dataset.suf, d = to % 1 ? 2 : 0;
+      if (red) { el.textContent = fmt(to, d) + suf; return; }
+      const t0 = performance.now();
+      const st = n => { const p = Math.min(1, (n - t0) / 1800); el.textContent = fmt(to * (1 - Math.pow(1 - p, 3)), d) + suf; if (p < 1) requestAnimationFrame(st); };
+      requestAnimationFrame(st);
+    });
+    rep.querySelectorAll('.cu').forEach(el => { const to = +el.dataset.to; el.textContent = fmt(to, to % 1 ? 2 : 0) + el.dataset.suf; });
+    if ('IntersectionObserver' in window) { const io = new IntersectionObserver(e => { if (e[0].isIntersecting) { go(); io.disconnect(); } }, { threshold: .3 }); io.observe(rep); } 
+  }
+}
