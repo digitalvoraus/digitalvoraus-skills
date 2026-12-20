@@ -1,5 +1,5 @@
 /* digital voraus – Variante MD-Stil (Aufbau wie mediadesignerin.com, CI von digital voraus) */
-:root{--navy:#17243B;--navy2:#101C2E;--cream:#F7F3EC;--cream2:#EFE9DF;--gold:#C3A16A;--gold2:#A9874F;--sky:#DCEAF0;--slate:#5B6776;--mist:#8E9CAC;--line:#D1D6DE;
+:root{--navy:#17243B;--navy2:#101C2E;--cream:#F7F3EC;--cream2:#EFE9DF;--gold:#C3A16A;--gold2:#7D5D26;--sky:#DCEAF0;--slate:#5B6776;--mist:#8E9CAC;--line:#D1D6DE;
 --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;--serif:Georgia,"Times New Roman",serif}
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}
 body{margin:0;font:17px/1.65 var(--sans);color:var(--navy);background:var(--cream);-webkit-font-smoothing:antialiased}
@@ -168,7 +168,7 @@ address{font-style:normal;color:var(--mist);line-height:1.7}address b{color:var(
 .ft{background:var(--navy2);color:var(--mist);padding:80px 0 0;font-size:15px}
 .ft-in{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px}
 .ft img{height:50px;width:auto;margin-bottom:18px}
-.ft h4{color:var(--cream);font-size:17px;margin:6px 0 14px}
+.ft .fh{font-weight:700;color:var(--cream);font-size:17px;margin:6px 0 14px}
 .ft a{display:block;text-decoration:none;margin:6px 0}.ft a:hover{color:var(--gold)}.ftc a{display:inline;color:var(--cream)}
 .ft-b{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;border-top:1px solid rgba(255,255,255,.1);margin-top:60px;padding:22px 0;font-size:14px}
 .ft-b a{display:inline}
@@ -290,3 +290,13 @@ h1.tag{font-size:13px;line-height:1.5}
 .faq details[open] summary::after{transform:translateY(-50%) rotate(45deg)}
 .faq p{padding:0 24px 22px;margin:0;color:#2E3A4E}
 .fk{margin-top:46px}.fk h2{font-size:24px;margin:0 0 6px;text-transform:none;letter-spacing:-.01em}
+
+/* Feinschliff */
+.navcta{display:inline-flex;align-items:center;gap:8px;background:var(--gold);color:var(--navy);font-weight:700;font-size:15px;text-decoration:none;padding:11px 16px;transition:background .2s}
+.navcta svg{width:15px;height:15px}.navcta:hover{background:#d4b27b}
+.trust{list-style:none;padding:0;margin:26px 0 0;display:flex;gap:10px 26px;justify-content:center;flex-wrap:wrap;font-size:14.5px;color:#E4E1DA}
+.trust li{display:flex;align-items:center;gap:7px}.trust svg{width:16px;height:16px;color:var(--gold)}
+@media (max-width:1180px){.navcta{display:none}}
+@media (max-width:640px){.trust{flex-direction:column;align-items:center;gap:6px;font-size:13.5px}}
+
+.num::before{content:attr(data-n)}

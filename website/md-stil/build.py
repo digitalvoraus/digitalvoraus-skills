@@ -51,7 +51,7 @@ def page(file, title, desc, body, ld=None, hero=""):
 <meta property="og:url" content="{url}"><meta property="og:site_name" content="digital voraus"><meta property="og:locale" content="de_AT">
 <meta property="og:image" content="{DOMAIN}/img/og-bild.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image"><meta name="robots" content="index, follow, max-image-preview:large">
-<link rel="icon" href="img/favicon-32.png" sizes="32x32"><link rel="icon" href="img/favicon-192.png" sizes="192x192">
+<link rel="icon" href="img/favicon-32.png" sizes="32x32"><link rel="icon" href="img/favicon-192.png" sizes="192x192"><link rel="apple-touch-icon" href="img/favicon-192.png"><meta name="theme-color" content="#17243B">
 <link rel="stylesheet" href="css/md.css">
 {ldtag}
 </head>
@@ -59,9 +59,10 @@ def page(file, title, desc, body, ld=None, hero=""):
 <a class="skip" href="#inhalt">Zum Inhalt springen</a>
 {hero}
 <header class="nav" id="nav"><div class="w nav-in">
-  <a class="logo" href="index.html" aria-label="digital voraus Startseite">{logo_svg()}</a>
+  <a class="logo" href="index.html" title="Zur Startseite">{logo_svg()}</a>
   <nav class="links" aria-label="Hauptmenü">{nav}</nav>
-  <a class="tel" href="{TEL_HREF}">{ic("phone")}<span>{TEL}</span></a>
+  <a class="tel" href="{TEL_HREF}" aria-label="Anrufen: {TEL}">{ic("phone")}<span>{TEL}</span></a>
+  <a class="navcta" href="index.html#kontakt">Erstgespräch {AR}</a>
   <button class="burger" aria-label="Menü" aria-expanded="false"><span></span><span></span></button>
 </div></header>
 <main id="inhalt">
@@ -71,9 +72,9 @@ def page(file, title, desc, body, ld=None, hero=""):
   <div>{logo_svg("#F7F3EC", "lg ftl")}
     <p>Online-Marketing &amp; KI-gestützte Werbung im digitalen Raum. Persönlich aus Wien.</p>
     <p class="ftc"><a href="{TEL_HREF}">{TEL}</a><br><a href="mailto:{MAIL}">{MAIL}</a></p></div>
-  <div><h4>Google Ads</h4><a href="index.html#leistungen">Google Partner</a><a href="index.html#leistungen">Konzeption &amp; Strategie</a><a href="index.html#leistungen">KI-gestützte Anzeigen</a><a href="index.html#leistungen">Laufende Optimierung</a><a href="index.html#leistungen">Monitoring</a></div>
-  <div><h4>Social &amp; AI Ads</h4><a href="index.html#leistungen">Social Ads Strategie</a><a href="index.html#leistungen">Umsetzung &amp; Betreuung</a><a href="ai-ads.html">AI Ads in ChatGPT</a><a href="ai-ads.html#preise">AI Ads Pakete</a><a href="ai-ads.html#leistungen">Tracking</a></div>
-  <div><h4>Workshops</h4><a href="workshops.html#angebot">Kostenloses Vorgespräch</a><a href="workshops.html#angebot">Social Media Einstieg</a><a href="workshops.html#angebot">Basis-Workshop</a><a href="workshops.html#preise">Follow-Up</a><a href="workshops.html#preise">1:1 Coaching</a></div>
+  <div><p class="fh">Google Ads</p><a href="index.html#leistungen">Google Partner</a><a href="index.html#leistungen">Konzeption &amp; Strategie</a><a href="index.html#leistungen">KI-gestützte Anzeigen</a><a href="index.html#leistungen">Laufende Optimierung</a><a href="index.html#leistungen">Monitoring</a></div>
+  <div><p class="fh">Social &amp; AI Ads</p><a href="index.html#leistungen">Social Ads Strategie</a><a href="index.html#leistungen">Umsetzung &amp; Betreuung</a><a href="ai-ads.html">AI Ads in ChatGPT</a><a href="ai-ads.html#preise">AI Ads Pakete</a><a href="ai-ads.html#leistungen">Tracking</a></div>
+  <div><p class="fh">Workshops</p><a href="workshops.html#angebot">Kostenloses Vorgespräch</a><a href="workshops.html#angebot">Social Media Einstieg</a><a href="workshops.html#angebot">Basis-Workshop</a><a href="workshops.html#preise">Follow-Up</a><a href="workshops.html#preise">1:1 Coaching</a></div>
 </div>
 <div class="w ft-b"><span>© 2026 digital voraus e.U.</span><span><a href="fakten.html">Fakten auf einen Blick</a> · <a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a></span></div></footer>
 <div class="mbar"><a href="{TEL_HREF}">{ic("phone")}Anrufen</a><a href="#kontakt" class="go">Kostenloses Erstgespräch</a></div>
@@ -93,7 +94,7 @@ def logo_svg(text="#17243B", cls="lg"):
 
 
 def sec_head(num, title, label, sub=""):
-    return f'''<div class="sh rv"><span class="num" aria-hidden="true">{num}</span><h2>{title}</h2><p class="lab">{label}</p>{f'<p class="shs">{sub}</p>' if sub else ''}</div>'''
+    return f'''<div class="sh rv"><span class="num" data-n="{num}" aria-hidden="true"></span><h2>{title}</h2><p class="lab">{label}</p>{f'<p class="shs">{sub}</p>' if sub else ''}</div>'''
 
 
 # ------------------------------------------------------------ Hero-Slider (wie das Original, in digital-voraus-Farben)
@@ -131,6 +132,7 @@ def hero():
     <h1 class="tag">Online-Marketing aus Wien: Google Ads, Social Ads &amp; ChatGPT Ads</h1>
     <div class="slides" aria-live="polite">{slides}</div>
     <div class="hero-cta"><a class="btn" href="#kontakt">Kostenloses 10-Minuten-Gespräch {AR}</a><a class="btn ghost" href="{TEL_HREF}">{ic("phone")}{TEL}</a></div>
+    <ul class="trust"><li>{ic("check")}Zertifizierte Google Partnerin</li><li>{ic("check")}22+ Jahre Erfahrung</li><li>{ic("check")}Schon mit ChatGPT Ads aktiv</li></ul>
     <div class="dots">{dots}</div>
   </div>
   <button class="arr prev" aria-label="Vorherige Folie">‹</button><button class="arr next" aria-label="Nächste Folie">›</button>
@@ -561,11 +563,11 @@ FAKTEN = [
     ("Unternehmen", [("Name", "digital voraus e.U. (früher „MD/Mediadesignerin“)"), ("Was wir machen", "Online-Werbung für Unternehmen: ChatGPT Ads, Google Ads, Social Ads, Tracking und Social Media Workshops."),
         ("Standort", "Hasnerstraße 124A/5/18, 1160 Wien, Österreich"), ("Für wen", "Kleine und große Unternehmen in Österreich und Deutschland, z. B. Hotels, Handwerk, Dienstleister, Handel und Onlineshops."),
         ("Gegründet", "Ende 2026 in Wien."), ("Erfahrung", "Sonja Hagen: über 22 Jahre Online-Marketing, zertifizierte Google Partnerin. Andreas Wukics-Hagen: Tracking und über 20 Jahre Onlinevideo.")]),
-    ("Leistungen", [("ChatGPT Ads (AI Ads)", 'Beratung, Einrichtung, Anzeigen, Context Hints, Tracking und Betreuung. <a href="ai-ads.html">Mehr</a>'),
+    ("Leistungen", [("ChatGPT Ads (AI Ads)", 'Beratung, Einrichtung, Anzeigen, Context Hints, Tracking und Betreuung. <a href="ai-ads.html">Mehr über ChatGPT Ads</a>'),
         ("Google Ads", "Suchanzeigen, Performance Max, YouTube und Display. Betreut von einer zertifizierten Google Partnerin."),
         ("Social Ads", "Werbung auf Facebook, Instagram und LinkedIn mit Zielgruppen nach Region, Alter und Interessen."),
         ("Tracking &amp; Bericht", "Anrufe, Anfragen und Buchungen werden gemessen. Monatlicher Bericht in verständlichen Worten."),
-        ("Social Media Workshops", 'Kleingruppe mit max. 3 Personen, 4 Stunden, direkt an den eigenen Accounts. <a href="workshops.html">Mehr</a>')]),
+        ("Social Media Workshops", 'Kleingruppe mit max. 3 Personen, 4 Stunden, direkt an den eigenen Accounts. <a href="workshops.html">Alle Workshop-Infos</a>')]),
     ("Preise", [("Erstgespräch", "10 Minuten, kostenlos."), ("Betreuung", "Laufzeit 4, 6 oder 12 Monate, Preis auf Anfrage. Je länger, desto günstiger der Monatspreis."),
         ("Werbebudget", "Geht direkt an die Plattform, wird getrennt vom Honorar ausgewiesen. ChatGPT Ads: Mindestbudget derzeit 15 Euro pro Tag und Kampagne (Stand Oktober 2026)."),
         ("AI Ads Pakete", "Einrichtung einmalig, AI Ads 4 / 6 / 12 Monate, Preis auf Anfrage."),
@@ -648,6 +650,11 @@ def seo_files():
 
 
 if __name__ == "__main__":
-    for f in (home, ai, workshops, fakten, impressum, datenschutz, seo_files):
+    def notfound():
+        body = (f'<section class="sec legal"><div class="w"><div class="sh"><h1>Seite nicht gefunden</h1><p class="lab">Fehler 404</p></div>'
+                f'<p class="shs">Diese Seite gibt es nicht (mehr). Vielleicht hilft Ihnen eine davon weiter:</p>'
+                f'<div class="hero-cta" style="justify-content:flex-start"><a class="btn" href="index.html">Zur Startseite {AR}</a><a class="btn line" href="index.html#kontakt">Kontakt</a><a class="btn line" href="{TEL_HREF}">{TEL}</a></div></div></section>')
+        page("404.html", "Seite nicht gefunden – digital voraus", "Diese Seite gibt es nicht. Zur Startseite von digital voraus.", body)
+    for f in (home, ai, workshops, fakten, impressum, datenschutz, notfound, seo_files):
         f()
     print("fertig:", ", ".join(sorted(p.name for p in ROOT.glob("*.html"))))
