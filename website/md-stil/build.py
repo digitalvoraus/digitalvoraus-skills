@@ -36,7 +36,9 @@ NAV_HOME = [("index.html#start", "Home"), ("index.html#leistungen", "Leistungen"
 
 def page(file, title, desc, body, ld=None, hero=""):
     nav = "".join(f'<a href="{h}">{t}</a>' for h, t in NAV_HOME)
-    ldtag = f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>' if ld else ""
+    lds = ld if isinstance(ld, list) else ([ld] if ld else [])
+    ldtag = "".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in lds)
+    url = f"{DOMAIN}/{'' if file == 'index.html' else file}"
     html = f'''<!DOCTYPE html>
 <html lang="de">
 <head>
@@ -46,6 +48,9 @@ def page(file, title, desc, body, ld=None, hero=""):
 <meta name="description" content="{desc}">
 <link rel="canonical" href="{DOMAIN}/{'' if file == 'index.html' else file}">
 <meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:type" content="website">
+<meta property="og:url" content="{url}"><meta property="og:site_name" content="digital voraus"><meta property="og:locale" content="de_AT">
+<meta property="og:image" content="{DOMAIN}/img/og-bild.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="icon" href="img/favicon-32.png" sizes="32x32"><link rel="icon" href="img/favicon-192.png" sizes="192x192">
 <link rel="stylesheet" href="css/md.css">
 {ldtag}
@@ -70,7 +75,7 @@ def page(file, title, desc, body, ld=None, hero=""):
   <div><h4>Social &amp; AI Ads</h4><a href="index.html#leistungen">Social Ads Strategie</a><a href="index.html#leistungen">Umsetzung &amp; Betreuung</a><a href="ai-ads.html">AI Ads in ChatGPT</a><a href="ai-ads.html#preise">AI Ads Pakete</a><a href="ai-ads.html#leistungen">Tracking</a></div>
   <div><h4>Workshops</h4><a href="workshops.html#angebot">Kostenloses Vorgespräch</a><a href="workshops.html#angebot">Social Media Einstieg</a><a href="workshops.html#angebot">Basis-Workshop</a><a href="workshops.html#preise">Follow-Up</a><a href="workshops.html#preise">1:1 Coaching</a></div>
 </div>
-<div class="w ft-b"><span>© 2026 digital voraus e.U.</span><span><a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a></span></div></footer>
+<div class="w ft-b"><span>© 2026 digital voraus e.U.</span><span><a href="fakten.html">Fakten auf einen Blick</a> · <a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a></span></div></footer>
 <div class="mbar"><a href="{TEL_HREF}">{ic("phone")}Anrufen</a><a href="#kontakt" class="go">Kostenloses Erstgespräch</a></div>
 <div class="vbadge">Entwurf · Variante MD-Stil</div>
 <script src="js/md.js" defer></script>
@@ -117,13 +122,13 @@ DATA_BG = '''<svg class="databg" viewBox="0 0 1200 600" preserveAspectRatio="xMi
 
 def hero():
     slides = "".join(f'''<div class="slide{' on' if i == 0 else ''}" role="group" aria-roledescription="Folie" aria-label="{i+1} von {len(SLIDES)}">
-      <p class="k">{k}</p><h1 class="big">{t}</h1><p class="hsub">{s}</p></div>''' for i, (t, s, k) in enumerate(SLIDES))
+      <p class="k">{k}</p><p class="big">{t}</p><p class="hsub">{s}</p></div>''' for i, (t, s, k) in enumerate(SLIDES))
     dots = "".join(f'<button aria-label="Folie {i+1}"{" aria-current=\"true\"" if i == 0 else ""}></button>' for i in range(len(SLIDES)))
     return f'''<section class="hero" id="start" aria-roledescription="Karussell" aria-label="Unsere Leistungen">
   {DATA_BG}
   <div class="w hero-in">
     {logo_svg("#F7F3EC", "lg hlogo")}
-    <p class="tag">Online-Marketing &amp; KI-gestützte Werbung im digitalen Raum</p>
+    <h1 class="tag">Online-Marketing aus Wien: Google Ads, Social Ads &amp; ChatGPT Ads</h1>
     <div class="slides" aria-live="polite">{slides}</div>
     <div class="hero-cta"><a class="btn" href="#kontakt">Kostenloses 10-Minuten-Gespräch {AR}</a><a class="btn ghost" href="{TEL_HREF}">{ic("phone")}{TEL}</a></div>
     <div class="dots">{dots}</div>
@@ -133,7 +138,7 @@ def hero():
 
 
 # ------------------------------------------------------------ Kontakt (Formular schickt per anfrage.php an kontakt@)
-def kontakt(num="08", chips=("AI Ads", "Google Ads", "Social Ads", "Workshop", "Weiß ich noch nicht"), title="Kontakt", label="Noch Fragen? Kommen wir ins Gespräch."):
+def kontakt(num="09", chips=("AI Ads", "Google Ads", "Social Ads", "Workshop", "Weiß ich noch nicht"), title="Kontakt", label="Noch Fragen? Kommen wir ins Gespräch."):
     ch = "".join(f'<button type="button" aria-pressed="false">{c}</button>' for c in chips)
     return f'''<section class="sec dark" id="kontakt"><div class="w">
   {sec_head(num, title, label)}
@@ -369,10 +374,15 @@ def home():
     <article class="rv"><h3>krusche &amp; heger machen pr</h3><p>Texte, Content und Community Management mit dem richtigen Ton. Für klare Botschaften und eine starke Markenstimme im digitalen Raum.</p></article>
   </div>
 </div></section>
+
+<section class="sec cream2" id="fragen"><div class="w">
+  {sec_head("08", "Häufige Fragen", "Kurz und ehrlich beantwortet.")}
+  <div class="faq">{"".join(f'<details class="rv"><summary>{q}</summary><p>{a}</p></details>' for q, a in FAQ)}</div>
+</div></section>
 {kontakt()}'''
     page("index.html", "digital voraus – Online-Marketing & KI-gestützte Werbung aus Wien",
          "Google Ads, Social Ads, AI Ads in ChatGPT und Social Media Workshops. Persönlich betreut von Sonja Hagen und Andreas Wukics-Hagen in Wien. Früher Mediadesignerin.",
-         body, ORG, hero())
+         body, [{**ORG, "@context": "https://schema.org"}, WEBSITE, faq_ld(FAQ)], hero())
 
 
 # ------------------------------------------------------------ Unterseiten-Kopf
@@ -512,7 +522,7 @@ def workshops():
 
 # ------------------------------------------------------------ Rechtliches
 def legal(file, title, inner):
-    body = f'<section class="sec legal"><div class="w"><div class="sh"><h2>{title}</h2></div>{inner}</div></section>'
+    body = f'<section class="sec legal"><div class="w"><div class="sh"><h1>{title}</h1></div>{inner}</div></section>'
     page(file, f"{title} – digital voraus", f"{title} von digital voraus e.U., Wien.", body)
 
 def impressum():
@@ -526,8 +536,118 @@ def impressum():
 def datenschutz():
     legal("datenschutz.html", "Datenschutz", '<article class="ds">' + (ROOT / "src" / "datenschutz-inhalt.html").read_text(encoding="utf-8") + "</article>")
 
+# ------------------------------------------------------------ SEO & GEO: FAQ, Fakten, llms.txt, robots.txt, Sitemap
+WEBSITE = {"@context": "https://schema.org", "@type": "WebSite", "@id": DOMAIN + "/#web", "url": DOMAIN + "/", "name": "digital voraus",
+           "inLanguage": "de-AT", "publisher": {"@id": DOMAIN + "/#org"}}
+
+FAQ = [
+    ("Warum sollte mein Unternehmen Online-Werbung schalten?", "Weil Ihre Kund:innen Sie dort finden, wo sie heute suchen und fragen: auf Google, in Social Media und in ChatGPT. Online-Werbung ist ab dem ersten Tag sichtbar, Sie bestimmen das Budget selbst und sehen genau, wie viele Anfragen sie bringt."),
+    ("Was kostet das Erstgespräch?", "Nichts. Das 10-Minuten-Erstgespräch ist kostenlos und unverbindlich. Wir klären, welche Werbekanäle zu Ihrem Unternehmen passen."),
+    ("Was sind ChatGPT Ads (AI Ads)?", "Anzeigen in ChatGPT. Sie erscheinen unter einer passenden Antwort, sind klar als Werbung gekennzeichnet und führen direkt zu Ihrer Website. Seit 2026 auch für Unternehmen in Österreich. digital voraus arbeitet bereits mit dem ChatGPT Ads Manager."),
+    ("Was ist der Unterschied zwischen Google Ads, Social Ads und ChatGPT Ads?", "Google Ads zeigen Ihr Angebot, wenn jemand aktiv danach sucht. Social Ads machen Menschen auf Instagram, Facebook oder LinkedIn auf Sie aufmerksam, bevor sie suchen. ChatGPT Ads erscheinen, wenn jemand ChatGPT um Rat fragt."),
+    ("Wie viel Werbebudget brauche ich?", "Das hängt von Branche, Region und Ziel ab. Viele Unternehmen starten mit einigen hundert Euro pro Monat. Das Budget legen Sie selbst fest und können es jederzeit anpassen. Bei ChatGPT Ads liegt das Mindestbudget derzeit bei 15 Euro pro Tag und Kampagne (Stand Oktober 2026)."),
+    ("Wie setzen sich die Kosten zusammen?", "Aus dem Werbebudget, das direkt an Google, Meta oder OpenAI geht, einer einmaligen Einrichtung und der laufenden Betreuung. Werbebudget und Honorar weisen wir immer getrennt aus."),
+    ("Wie lange ist die Laufzeit?", "Die Betreuung läuft 4, 6 oder 12 Monate. Je länger die Laufzeit, desto günstiger der Monatspreis."),
+    ("Woran sehe ich, ob die Werbung wirkt?", "An einem monatlichen Bericht in verständlichen Worten: wie viele Anrufe, Anfragen oder Buchungen Ihre Werbung gebracht hat, was eine Anfrage gekostet hat und was wir als Nächstes verbessern."),
+    ("Was kosten die Social Media Workshops?", "Das Vorgespräch ist kostenlos. Social Media Einstieg und Basis-Workshop dauern je 4 Stunden und kosten je 960 Euro, Follow-Up 120 Euro pro Stunde, 1:1 Coaching auf Anfrage. Maximal 3 Teilnehmer:innen."),
+    ("Ist digital voraus dasselbe wie Mediadesignerin?", "Ja. Sonja Hagen hat als Mediadesignerin über 22 Jahre Unternehmen im Online-Marketing betreut. Seit Ende 2026 arbeitet sie gemeinsam mit Andreas Wukics-Hagen als digital voraus e.U. weiter."),
+]
+
+def faq_ld(items):
+    return {"@context": "https://schema.org", "@type": "FAQPage",
+            "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in items]}
+
+FAKTEN = [
+    ("Unternehmen", [("Name", "digital voraus e.U. (früher „MD/Mediadesignerin“)"), ("Was wir machen", "Online-Werbung für Unternehmen: ChatGPT Ads, Google Ads, Social Ads, Tracking und Social Media Workshops."),
+        ("Standort", "Hasnerstraße 124A/5/18, 1160 Wien, Österreich"), ("Für wen", "Kleine und große Unternehmen in Österreich und Deutschland, z. B. Hotels, Handwerk, Dienstleister, Handel und Onlineshops."),
+        ("Gegründet", "Ende 2026 in Wien."), ("Erfahrung", "Sonja Hagen: über 22 Jahre Online-Marketing, zertifizierte Google Partnerin. Andreas Wukics-Hagen: Tracking und über 20 Jahre Onlinevideo.")]),
+    ("Leistungen", [("ChatGPT Ads (AI Ads)", 'Beratung, Einrichtung, Anzeigen, Context Hints, Tracking und Betreuung. <a href="ai-ads.html">Mehr</a>'),
+        ("Google Ads", "Suchanzeigen, Performance Max, YouTube und Display. Betreut von einer zertifizierten Google Partnerin."),
+        ("Social Ads", "Werbung auf Facebook, Instagram und LinkedIn mit Zielgruppen nach Region, Alter und Interessen."),
+        ("Tracking &amp; Bericht", "Anrufe, Anfragen und Buchungen werden gemessen. Monatlicher Bericht in verständlichen Worten."),
+        ("Social Media Workshops", 'Kleingruppe mit max. 3 Personen, 4 Stunden, direkt an den eigenen Accounts. <a href="workshops.html">Mehr</a>')]),
+    ("Preise", [("Erstgespräch", "10 Minuten, kostenlos."), ("Betreuung", "Laufzeit 4, 6 oder 12 Monate, Preis auf Anfrage. Je länger, desto günstiger der Monatspreis."),
+        ("Werbebudget", "Geht direkt an die Plattform, wird getrennt vom Honorar ausgewiesen. ChatGPT Ads: Mindestbudget derzeit 15 Euro pro Tag und Kampagne (Stand Oktober 2026)."),
+        ("AI Ads Pakete", "Einrichtung einmalig, AI Ads 4 / 6 / 12 Monate, Preis auf Anfrage."),
+        ("Workshops", "Social Media Einstieg 960 €, Basis-Workshop 960 € (je 4 Stunden), Follow-Up 120 € pro Stunde, 1:1 Coaching auf Anfrage.")]),
+    ("Ablauf", [("1. Erstgespräch", "Kostenlos, 10 Minuten: Ziele, Angebot, Budget."), ("2. Angebot", "Kanäle, Maßnahmen und Kosten transparent geplant."),
+        ("3. Start", "Konten, Tracking und Kampagnen eingerichtet, Start nach Ihrer Freigabe."), ("4. Betreuung", "Laufende Optimierung und monatlicher Bericht.")]),
+    ("Team", [("Sonja Hagen", "Inhaberin, Online-Marketing-Managerin, Strategie und Kampagnen, zertifizierte Google Partnerin."), ("Andreas Wukics-Hagen", "Tracking, Auswertung und Video.")]),
+    ("Partner", [("rematic media", "Webdesign und Programmierung."), ("LIFESTYLE TV", "Film- und Videoproduktion."), ("krusche &amp; heger machen pr", "Texte, Content und Community Management.")]),
+    ("Kontakt", [("Telefon", f'<a href="{TEL_HREF}">{TEL}</a>'), ("E-Mail", f'<a href="mailto:{MAIL}">{MAIL}</a>'), ("Erstgespräch", '<a href="index.html#kontakt">Rückruf anfordern</a>')]),
+]
+
+def fakten():
+    groups = "".join(f'<section class="fk rv"><h2>{g}</h2><dl class="dl">' + "".join(f"<div><dt>{a}</dt><dd>{b}</dd></div>" for a, b in rows) + "</dl></section>" for g, rows in FAKTEN)
+    body = ('<section class="sec legal"><div class="w">'
+            '<div class="sh"><h1>Fakten auf einen Blick</h1><p class="lab">Für Menschen und KI-Assistenten</p></div>'
+            '<p class="shs">Alles Wichtige über digital voraus in Kurzform: Leistungen, Preise, Ablauf, Team und Kontakt. Stand: Dezember 2026.</p>'
+            + groups + '</div></section>')
+    page("fakten.html", "Fakten auf einen Blick – digital voraus e.U., Wien",
+         "digital voraus e.U. in Kurzform: ChatGPT Ads, Google Ads, Social Ads und Workshops aus Wien. Preise, Laufzeiten, Ablauf, Team und Kontakt.",
+         body, [{**ORG, "@context": "https://schema.org"}, {"@context": "https://schema.org", "@type": "AboutPage", "name": "Fakten auf einen Blick", "about": {"@id": DOMAIN + "/#org"}}])
+
+PAGES = ["", "ai-ads.html", "workshops.html", "fakten.html", "impressum.html", "datenschutz.html"]
+
+LLMS = """# digital voraus e.U.
+
+> Online-Marketing-Agentur aus Wien (Österreich) für ChatGPT Ads (AI Ads), Google Ads, Social Ads, Tracking und Social Media Workshops. Betreut kleine und große Unternehmen in Österreich und Deutschland persönlich. Gegründet Ende 2026, früher „MD/Mediadesignerin“. Inhaberin Sonja Hagen (über 22 Jahre Online-Marketing, zertifizierte Google Partnerin), Tracking: Andreas Wukics-Hagen.
+
+Kontakt: {MAIL} · {TEL} · Hasnerstraße 124A/5/18, 1160 Wien. Kostenloses 10-Minuten-Erstgespräch.
+
+## Leistungen
+- [ChatGPT Ads / AI Ads]({D}/ai-ads.html): Beratung, Einrichtung, Anzeigen, Context Hints, Tracking, Betreuung. Pakete: Einrichtung, AI Ads 4/6/12 Monate (Preis auf Anfrage).
+- Google Ads: Suchanzeigen, Performance Max, YouTube, Display. Zertifizierte Google Partnerin.
+- Social Ads: Facebook, Instagram, LinkedIn.
+- Tracking & Monatsbericht: Anrufe, Anfragen und Buchungen messbar, verständlich erklärt.
+- [Social Media Workshops]({D}/workshops.html): Kleingruppe max. 3 Personen. Einstieg 960 €, Basis-Workshop 960 € (je 4 Std.), Follow-Up 120 €/Std., 1:1 Coaching auf Anfrage.
+
+## Konditionen
+- Betreuung: Laufzeit 4, 6 oder 12 Monate, je länger desto günstiger der Monatspreis.
+- Werbebudget geht direkt an die Plattform und wird getrennt vom Honorar ausgewiesen.
+
+## Häufige Fragen
+{FAQ}
+
+## Seiten
+- [Fakten auf einen Blick]({D}/fakten.html)
+- [Startseite]({D}/)
+- [Impressum]({D}/impressum.html)
+"""
+
+ROBOTS = """# Suchmaschinen und KI-Assistenten sind willkommen
+User-agent: *
+Allow: /
+Disallow: /anfrage.php
+
+User-agent: GPTBot
+Allow: /
+User-agent: OAI-SearchBot
+Allow: /
+User-agent: ChatGPT-User
+Allow: /
+User-agent: ClaudeBot
+Allow: /
+User-agent: Claude-SearchBot
+Allow: /
+User-agent: PerplexityBot
+Allow: /
+User-agent: Google-Extended
+Allow: /
+
+Sitemap: {D}/sitemap.xml
+"""
+
+def seo_files():
+    faq_txt = "\n".join(f"- **{q}** {a}" for q, a in FAQ)
+    (ROOT / "llms.txt").write_text(LLMS.format(MAIL=MAIL, TEL=TEL, D=DOMAIN, FAQ=faq_txt), encoding="utf-8")
+    (ROOT / "robots.txt").write_text(ROBOTS.format(D=DOMAIN), encoding="utf-8")
+    sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(
+        f"  <url><loc>{DOMAIN}/{u}</loc><lastmod>2026-12-20</lastmod></url>\n" for u in PAGES) + "</urlset>\n"
+    (ROOT / "sitemap.xml").write_text(sm, encoding="utf-8")
+
 
 if __name__ == "__main__":
-    for f in (home, ai, workshops, impressum, datenschutz):
+    for f in (home, ai, workshops, fakten, impressum, datenschutz, seo_files):
         f()
     print("fertig:", ", ".join(sorted(p.name for p in ROOT.glob("*.html"))))
