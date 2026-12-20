@@ -234,7 +234,7 @@ def home():
   {team()}
   <div class="cols2 how">
     <div class="rv"><h3>Wie wir arbeiten</h3><p>Voller Einsatz für Ihr Online-Marketing. Genauigkeit, Verlässlichkeit und ein hohes Qualitätsbewusstsein prägen unsere tägliche Arbeit. Wir betreuen kleinere und größere Unternehmen, denn jede Aufgabe braucht ihre eigene Lösung.</p></div>
-    <div class="rv"><h3>Faire Zusammenarbeit</h3><p>Kundenbindung entsteht bei uns durch Zusammenarbeit, Transparenz und Qualität, nicht durch unfaire Verträge. Durch laufende Weiterbildung arbeiten wir immer mit aktuellen Tools, Plattformen und KI-Systemen und geben dieses Wissen gern an Sie weiter.</p></div>
+    <div class="rv"><h3>Klare Laufzeiten</h3><p>Sie wählen 4, 6 oder 12 Monate Betreuung: Je länger die Zusammenarbeit, desto günstiger der Monatspreis. Ihr Werbebudget weisen wir immer getrennt von unserem Honorar aus, damit Sie genau sehen, was wohin fließt. Durch laufende Weiterbildung arbeiten wir mit aktuellen Tools, Plattformen und KI-Systemen.</p></div>
   </div>
 </div></section>
 
@@ -305,12 +305,14 @@ def ai():
 
 <section class="sec cream2" id="preise"><div class="w">
   {sec_head("04", "Preise", "Unser Angebot")}
-  <div class="prices">
+  <div class="prices five">
     {price("Vorgespräch", "10 Minuten", "kostenlos", "", ["Ihr Interesse klären", "Passt AI Ads zu Ihnen?", "Per Telefon, Zoom oder Teams"], "Start", True)}
     {price("AI Ads Einrichtung", "einmalig", "auf Anfrage", "", ["Konto &amp; Tracking einrichten", "Erste Kampagne aufsetzen"])}
     {price("AI Ads 4", "4 Monate", "auf Anfrage", "monatlich", ["Strategische Beratung", "Analyse &amp; Vorbereitung", "Kampagnen planen &amp; erstellen", "Tracking &amp; Erfolgsmessung", "Laufende Betreuung"])}
+    {price("AI Ads 6", "6 Monate", "auf Anfrage", "monatlich", ["Strategische Beratung", "Analyse &amp; Vorbereitung", "Kampagnen planen &amp; erstellen", "Tracking &amp; Erfolgsmessung", "Laufende Betreuung"])}
     {price("AI Ads 12", "12 Monate", "auf Anfrage", "monatlich", ["Strategische Beratung", "Analyse &amp; Vorbereitung", "Kampagnen planen &amp; erstellen", "Tracking &amp; Erfolgsmessung", "Laufende Betreuung"], "1 Jahr")}
   </div>
+  <p class="small rv" style="margin-top:18px">Je länger die Laufzeit, desto günstiger der Monatspreis. Ihr Werbebudget an OpenAI weisen wir getrennt von unserem Honorar aus.</p>
 </div></section>
 
 <section class="sec sky" id="team"><div class="w">

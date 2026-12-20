@@ -264,7 +264,7 @@ def home():
     <div><p class="k">02 · Einrichtung</p><h3>Einmalig zum Start.</h3><p>Strategie, Anzeigen, Kampagnen und Erfolgsmessung. Der Betrag steht vorab im Angebot.</p></div>
     <div><p class="k">03 · Betreuung</p><h3>Laufend, mit Auswertung.</h3><p>Optimierung, verständliche Berichte und persönliche Beratung zu den nächsten Schritten.</p></div>
   </div>
-  <div class="promise rv"><span>{CHECK}Kostenloses Erstgespräch</span><span>{CHECK}Werbebudget getrennt vom Honorar</span><span>{CHECK}Laufzeit vor dem Start vereinbart</span></div>
+  <div class="promise rv"><span>{CHECK}Kostenloses Erstgespräch</span><span>{CHECK}Werbebudget getrennt vom Honorar</span><span>{CHECK}Laufzeit 4, 6 oder 12 Monate</span></div>
 </div></section>
 
 {o.faq(HOME_FAQ).replace("05 / Häufige Fragen", "06 / Häufige Fragen")}
@@ -380,7 +380,7 @@ FAKTEN = [
         ("Zusammensetzung", "Werbebudget (geht direkt an die Plattform) + einmalige Einrichtung + laufende Betreuung. Alle Teile getrennt ausgewiesen."),
         ("ChatGPT Ads Budget", "Mindestbudget derzeit 15 Euro pro Tag und Kampagne (Stand: Oktober 2026)."),
         ("Erstgespräch", "Kostenlos."),
-        ("Laufzeit", "Dauer und Kündigungsbedingungen werden vor dem Start vereinbart."),
+        ("Laufzeit", "Betreuung über 4, 6 oder 12 Monate. Je länger die Laufzeit, desto günstiger der Monatspreis. Werbebudget wird getrennt vom Honorar ausgewiesen."),
     ]),
     ("Team", [
         ("Sonja Hagen", "Inhaberin, Online-Marketing Managerin, Strategie und Kampagnen, zertifizierte Google Partnerin."),
