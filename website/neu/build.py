@@ -24,6 +24,7 @@ ORG = {
     "@type": ["ProfessionalService", "Organization"],
     "@id": DOMAIN + "/#org",
     "name": "digital voraus",
+    "foundingDate": "2026",
     "legalName": "MD/Mediadesignerin e.U.",
     "url": DOMAIN + "/",
     "logo": DOMAIN + "/img/logo.png",
@@ -40,9 +41,9 @@ ORG = {
                "https://www.google.com/partners/agency?id=8965448096"],
     "founder": {"@id": DOMAIN + "/#sonja"},
     "employee": [
-        {"@type": "Person", "@id": DOMAIN + "/#sonja", "name": "Sonja Hagen", "jobTitle": "Online-Marketing Managerin",
+        {"@type": "Person", "@id": DOMAIN + "/#sonja", "image": DOMAIN + "/img/team-sonja.jpg", "name": "Sonja Hagen", "jobTitle": "Online-Marketing Managerin",
          "description": "Über 22 Jahre Online-Marketing-Erfahrung, zertifizierte Google Partnerin."},
-        {"@type": "Person", "@id": DOMAIN + "/#andreas", "name": "Andreas Wukics-Hagen", "jobTitle": "Tracking & Auswertung"}],
+        {"@type": "Person", "@id": DOMAIN + "/#andreas", "image": DOMAIN + "/img/team-andreas.jpg", "name": "Andreas Wukics-Hagen", "jobTitle": "Tracking & Auswertung"}],
     "hasOfferCatalog": {"@type": "OfferCatalog", "name": "Leistungen", "itemListElement": [
         {"@type": "Offer", "itemOffered": {"@type": "Service", "name": n, "url": DOMAIN + "/" + u}} for n, u in [
             ("AI Ads – Werbung in ChatGPT", "ai-ads.html"), ("Google Ads Betreuung", "google-ads.html"),
@@ -168,6 +169,7 @@ def kontakt_form(anchor="erstgespraech"):
     <div class="two"><label>Name<input id="f-name" autocomplete="name" required></label>
       <label>Telefon oder E-Mail<input id="f-kontakt" required></label></div>
     <label>Firma (optional)<input id="f-firma" autocomplete="organization"></label>
+    <label class="hp" aria-hidden="true">Bitte leer lassen<input id="f-web" tabindex="-1" autocomplete="off"></label>
     <div><label style="margin-bottom:8px">Was interessiert Sie?</label><div class="chips" id="f-chips">
       <button type="button" aria-pressed="false">AI Ads</button><button type="button" aria-pressed="false">Google Ads</button><button type="button" aria-pressed="false">Social Ads</button><button type="button" aria-pressed="false">Erfolgsmessung</button><button type="button" aria-pressed="false">Weiß ich noch nicht</button></div></div>
     <label>Ihre Nachricht (optional)<textarea id="f-msg" placeholder="z. B. Wir möchten mehr Buchungen über Google bekommen."></textarea></label>
@@ -198,10 +200,10 @@ def home():
       <h1 class="mega">Neue Wege.<br>Klare Ziele.<br><span class="it">Digital voraus.</span></h1>
       <p class="txt">Wir bringen Ihr Unternehmen dorthin, wo Ihre Kund:innen heute suchen und fragen: zu Google, auf Instagram, Facebook und LinkedIn und neu in ChatGPT. Einfach erklärt, persönlich betreut.</p>
       <div class="cta2">{btn("Kostenloses Erstgespräch", "#erstgespraech")}<a class="btn ghost" href="{TEL_HREF}">{ic("phone")} {TEL}</a></div>
-      <div class="trust"><span>{CHECK}Zertifizierte Google Partnerin</span><span>{CHECK}22+ Jahre Erfahrung</span><span>{CHECK}Schon mit ChatGPT Ads aktiv</span></div>
+      <div class="trust"><span>{CHECK}Zertifizierte Google Partnerin</span><span>{CHECK}Sonja: 22+ Jahre Erfahrung</span><span>{CHECK}Schon mit ChatGPT Ads aktiv</span></div>
     </div>
     <div class="art" style="position:relative"><img src="img/hero-pfeil.png" alt="Goldener Pfeil nach rechts oben" width="500" height="500" style="mix-blend-mode:lighten">
-      <div class="duo"><div class="ph"><i>SH</i><i>AW</i></div><div><b><span class="live"></span>Sonja &amp; Andreas</b><span>Ihre persönlichen Ansprechpartner</span></div></div></div>
+      <div class="duo"><div class="ph"><img src="img/team-sonja-klein.jpg" alt="Sonja Hagen" width="96" height="96"><img src="img/team-andreas-klein.jpg" alt="Andreas Wukics-Hagen" width="96" height="96"></div><div><b><span class="live"></span>Sonja &amp; Andreas</b><span>Ihre persönlichen Ansprechpartner</span></div></div></div>
   </div>
   <div class="bar lk"><a href="ai-ads.html"><span class="neu">NEU</span> AI Ads {AR}</a><a href="google-ads.html">Google Ads</a><a href="social-ads.html">Social Ads</a><a href="#erfolg">Erfolgsmessung</a><a class="end" href="#einfach">In 30 Sekunden erklärt {o.DOWN}</a></div>
 </div></section>
@@ -250,8 +252,8 @@ def home():
     <p class="muted" style="max-width:30em">Aus Mediadesignerin wird digital voraus. Was bleibt: unsere Erfahrung, persönliche Betreuung und verständliche Beratung. Bei uns sprechen Sie immer direkt mit den Menschen, die Ihre Kampagnen machen.</p>
     <p style="margin-top:28px"><a class="link" href="ueber-uns.html">Mehr über uns {AR}</a></p></div>
   <div class="people2">
-    <div class="pc rv"><div class="foto"><span class="ini">SH</span><small>Foto folgt</small></div><p class="role">Strategie &amp; Kampagnen</p><h3>Sonja Hagen</h3><h4>Online-Marketing Managerin</h4><p>Über 22 Jahre Online-Marketing-Erfahrung, <a href="https://www.google.com/partners/agency?id=8965448096">zertifizierte Google Partnerin</a>. Ihre Ansprechpartnerin für Strategie, Kampagnen und laufende Optimierung.</p></div>
-    <div class="pc rv"><div class="foto"><span class="ini">AW</span><small>Foto folgt</small></div><p class="role">Erfolgsmessung</p><h3>Andreas Wukics-Hagen</h3><h4>Tracking &amp; Auswertung</h4><p>Richtet die Erfolgsmessung ein, behält ihre Funktion im Blick und bereitet Ergebnisse übersichtlich auf.</p></div>
+    <div class="pc rv"><div class="foto"><img src="img/team-sonja.jpg" alt="Sonja Hagen, Online-Marketing Managerin bei digital voraus" width="800" height="1000" loading="lazy"></div><p class="role">Strategie &amp; Kampagnen</p><h3>Sonja Hagen</h3><h4>Online-Marketing Managerin</h4><p>Über 22 Jahre Online-Marketing-Erfahrung, <a href="https://www.google.com/partners/agency?id=8965448096">zertifizierte Google Partnerin</a>. Ihre Ansprechpartnerin für Strategie, Kampagnen und laufende Optimierung.</p></div>
+    <div class="pc rv"><div class="foto"><img src="img/team-andreas.jpg" alt="Andreas Wukics-Hagen, Tracking und Auswertung bei digital voraus" width="800" height="1000" loading="lazy"></div><p class="role">Erfolgsmessung</p><h3>Andreas Wukics-Hagen</h3><h4>Tracking &amp; Auswertung</h4><p>Richtet die Erfolgsmessung ein, behält ihre Funktion im Blick und bereitet Ergebnisse übersichtlich auf.</p></div>
   </div>
 </div></section>
 
@@ -272,6 +274,16 @@ def home():
            "Online-Marketing aus Wien: Werbung in ChatGPT (AI Ads), Google Ads und Social Ads für Unternehmen. Persönlich betreut, verständlich erklärt. Kostenloses 10-Minuten-Erstgespräch.",
            body, "index.html")
 
+
+def team_foto(sonja_role, sonja_title, sonja_text, andreas_role, andreas_title, andreas_text):
+    def card(img, name, role, title, text):
+        return (f'<div class="pc rv"><div class="foto"><img src="img/team-{img}.jpg" alt="{name}" width="800" height="1000" loading="lazy"></div>'
+                f'<p class="role">{role}</p><h3>{name}</h3><h4>{title}</h4><p>{text}</p></div>')
+    return ('<div class="people2" style="max-width:900px">' + card("sonja", "Sonja Hagen", sonja_role, sonja_title, sonja_text)
+            + card("andreas", "Andreas Wukics-Hagen", andreas_role, andreas_title, andreas_text) + '</div>')
+
+
+o.team = team_foto
 
 # ------------------------------------------------------------ Unterseiten: Ergänzungen
 orig_faq = o.faq
@@ -349,7 +361,8 @@ FAKTEN = [
         ("Was wir machen", "Online-Werbung für Unternehmen: AI Ads in ChatGPT, Google Ads, Social Ads und Erfolgsmessung."),
         ("Standort", "Hasnerstraße 124A/5/18, 1160 Wien, Österreich"),
         ("Für wen", "Unternehmen in Österreich und Deutschland, z. B. Hotels, Handwerksbetriebe, Dienstleister und Onlineshops."),
-        ("Erfahrung", "Über 22 Jahre Online-Marketing. Sonja Hagen ist zertifizierte Google Partnerin."),
+        ("Gegründet", "Ende 2026 in Wien."),
+        ("Erfahrung", "Die Firma ist neu, die Erfahrung nicht: Sonja Hagen arbeitet seit über 22 Jahren im Online-Marketing und ist zertifizierte Google Partnerin."),
     ]),
     ("Leistungen", [
         ("AI Ads (ChatGPT Ads)", 'Anzeigen in ChatGPT, unter passenden Antworten, klar als Werbung gekennzeichnet. Wir arbeiten bereits mit dem ChatGPT Ads Manager. <a href="ai-ads.html">Mehr</a>'),
@@ -399,7 +412,7 @@ def fakten():
 # ------------------------------------------------------------ KI-Dateien
 LLMS = f"""# digital voraus
 
-> Online-Marketing-Agentur aus Wien (Österreich) für AI Ads (Werbung in ChatGPT), Google Ads, Social Ads und Erfolgsmessung. Betreut Unternehmen in Österreich und Deutschland persönlich. Inhaberin: Sonja Hagen (über 22 Jahre Online-Marketing-Erfahrung, zertifizierte Google Partnerin). Erfolgsmessung: Andreas Wukics-Hagen. Früher bekannt als „Mediadesignerin“.
+> Online-Marketing-Agentur aus Wien (Österreich) für AI Ads (Werbung in ChatGPT), Google Ads, Social Ads und Erfolgsmessung. Betreut Unternehmen in Österreich und Deutschland persönlich. Gegründet Ende 2026. Inhaberin: Sonja Hagen (persönlich über 22 Jahre Online-Marketing-Erfahrung, zertifizierte Google Partnerin). Erfolgsmessung: Andreas Wukics-Hagen. Früher bekannt als „Mediadesignerin“.
 
 Kontakt: {MAIL} · {TEL} · Hasnerstraße 124A/5/18, 1160 Wien. Kostenloses 10-Minuten-Erstgespräch.
 

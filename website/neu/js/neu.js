@@ -111,10 +111,26 @@
       const ints = [...f.querySelectorAll('#f-chips [aria-pressed=true]')].map(b => b.textContent).join(', ');
       const body = `Name: ${n.value}\nKontakt: ${k.value}\nFirma: ${$('f-firma').value}\nInteresse: ${ints}\n\n${$('f-msg').value}`;
       const href = 'mailto:kontakt@digitalvoraus.com?subject=' + encodeURIComponent('Rückruf: Erstgespräch') + '&body=' + encodeURIComponent(body);
-      const okBox = $('f-ok');
-      okBox.style.display = 'block';
-      okBox.innerHTML = `<b>Danke, ${esc(n.value.split(' ')[0])}!</b> Ihr E-Mail-Programm öffnet sich mit der fertigen Anfrage. Falls nicht, schreiben Sie an kontakt@digitalvoraus.com oder rufen Sie an: +43 699 126 021 84.<br><small>Entwurf: Im Livebetrieb wird die Anfrage direkt übermittelt.</small>`;
-      try { location.href = href; } catch (_) {}
+      const okBox = $('f-ok'), sb = f.querySelector('button[type=submit]');
+      const first = esc(n.value.trim().split(' ')[0]);
+      const done = html => { okBox.style.display = 'block'; okBox.innerHTML = html; };
+      const fd = new FormData();
+      fd.append('name', n.value); fd.append('kontakt', k.value); fd.append('firma', $('f-firma').value);
+      fd.append('interesse', ints); fd.append('nachricht', $('f-msg').value); fd.append('website', $('f-web').value);
+      fd.append('seite', location.pathname.split('/').pop() || 'index.html');
+      sb.disabled = true; sb.style.opacity = .6;
+      fetch('anfrage.php', { method: 'POST', body: fd, headers: { Accept: 'application/json' } })
+        .then(r => r.ok ? r.json() : Promise.reject())
+        .then(j => {
+          if (!j.ok) throw 0;
+          done(`<b>Danke, ${first}!</b> Ihre Anfrage ist bei uns angekommen. Sonja oder Andreas melden sich persönlich bei Ihnen.`);
+          f.reset(); f.querySelectorAll('#f-chips button').forEach(b => b.setAttribute('aria-pressed', 'false'));
+        })
+        .catch(() => {
+          done(`<b>Danke, ${first}!</b> Ihr E-Mail-Programm öffnet sich mit der fertigen Anfrage. Falls nicht, schreiben Sie an kontakt@digitalvoraus.com oder rufen Sie an: +43 699 126 021 84.`);
+          try { location.href = href; } catch (_) {}
+        })
+        .finally(() => { sb.disabled = false; sb.style.opacity = ''; });
     });
   }
 }

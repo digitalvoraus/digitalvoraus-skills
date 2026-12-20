@@ -165,3 +165,8 @@ form.f .err{border-color:#c0503a!important}
 .quiz .back{background:none;border:0;font:13px var(--sys);color:var(--slate);cursor:pointer;text-decoration:underline;margin-top:14px;min-height:44px}
 @media(max-width:860px){.quiz{grid-template-columns:minmax(0,1fr)}}
 .ex .mock .ico{width:15px;height:15px;flex:none}.ft .r a{text-decoration:none}
+.duo .ph img{width:46px;height:46px;border-radius:50%;border:2px solid var(--cream);margin-left:-12px;object-fit:cover}
+.duo .ph img:first-child{margin-left:0}
+.pc .foto img{width:100%;height:100%;object-fit:cover;display:block}
+.hp{position:absolute!important;left:-9999px;width:1px;height:1px;overflow:hidden}
+form.f{position:relative}
