@@ -7,21 +7,24 @@
   /* ---------- Hero-Slider ---------- */
   const hero = document.querySelector('.hero:not(.sub)');
   if (hero) {
+    /* Wie ein Reel: schneller Wechsel, Fortschrittsbalken oben wie bei Stories */
     const slides = [...hero.querySelectorAll('.slide')], dots = [...hero.querySelectorAll('.dots button')];
-    let i = 0, timer = null;
+    let i = 0;
     const go = n => {
       i = (n + slides.length) % slides.length;
-      slides.forEach((s, k) => { s.classList.toggle('on', k === i); s.setAttribute('aria-hidden', k !== i); });
-      dots.forEach((d, k) => k === i ? d.setAttribute('aria-current', 'true') : d.removeAttribute('aria-current'));
+      slides.forEach((s, k) => { s.classList.toggle('on', k === i); s.classList.toggle('out', k !== i && s.classList.contains('was')); s.classList.toggle('was', k === i); s.setAttribute('aria-hidden', k !== i); });
+      dots.forEach((d, k) => { d.classList.toggle('done', k < i); d.classList.remove('run'); k === i ? d.setAttribute('aria-current', 'true') : d.removeAttribute('aria-current'); });
+      setTimeout(() => slides.forEach((s, k) => { if (k !== i) s.classList.remove('out'); }), 500);
+      const cur = dots[i]; cur.classList.remove('run'); void cur.offsetWidth; if (!reduce) cur.classList.add('run');
     };
-    const start = () => { if (!reduce) { clearInterval(timer); timer = setInterval(() => go(i + 1), 5500); } };
-    const stop = () => clearInterval(timer);
-    hero.querySelector('.next').onclick = () => { go(i + 1); start(); };
-    hero.querySelector('.prev').onclick = () => { go(i - 1); start(); };
-    dots.forEach((d, k) => d.onclick = () => { go(k); start(); });
-    hero.addEventListener('mouseenter', stop); hero.addEventListener('mouseleave', start);
-    hero.addEventListener('focusin', stop); hero.addEventListener('focusout', start);
-    go(0); start();
+    dots.forEach(d => d.addEventListener('animationend', () => go(i + 1)));
+    const pause = on => hero.classList.toggle('paused', on);
+    hero.querySelector('.next').onclick = () => go(i + 1);
+    hero.querySelector('.prev').onclick = () => go(i - 1);
+    dots.forEach((d, k) => d.onclick = () => go(k));
+    hero.addEventListener('focusin', () => pause(true)); hero.addEventListener('focusout', () => pause(false));
+    document.addEventListener('visibilitychange', () => pause(document.hidden));
+    go(0);
   }
 
   /* ---------- Zähler in der Datengrafik ---------- */
