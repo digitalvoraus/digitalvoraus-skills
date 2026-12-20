@@ -140,13 +140,14 @@ def hero():
 
 
 # ------------------------------------------------------------ Kontakt (Formular schickt per anfrage.php an kontakt@)
-def kontakt(num="09", chips=("AI Ads", "Google Ads", "Social Ads", "Workshop", "Weiß ich noch nicht"), title="Kontakt", label="Noch Fragen? Kommen wir ins Gespräch."):
+def kontakt(num="09", chips=("ChatGPT Ads", "Google Ads", "Social Ads", "Workshop", "Weiß ich noch nicht"), title="Kontakt", label="Noch Fragen? Kommen wir ins Gespräch."):
     ch = "".join(f'<button type="button" aria-pressed="false">{c}</button>' for c in chips)
     return f'''<section class="sec dark" id="kontakt"><div class="w">
   {sec_head(num, title, label)}
   <div class="kgrid">
     <div class="kinfo rv">
       <p class="lead">Ein kurzer Anruf oder zwei Zeilen genügen. <b>Sonja oder Andreas</b> melden sich persönlich bei Ihnen.</p>
+      <ol class="next"><li><b>Sie melden sich</b><span>per Formular, Telefon oder E-Mail.</span></li><li><b>Wir rufen zurück</b><span>und hören zu: Was bieten Sie an, wen wollen Sie erreichen?</span></li><li><b>Sie wissen, was sich lohnt</b><span>Nach 10 Minuten haben Sie eine ehrliche Einschätzung, kostenlos und unverbindlich.</span></li></ol>
       <div class="direct"><a href="{TEL_HREF}">{ic("phone")}{TEL}</a><a href="mailto:{MAIL}">{ic("mail")}{MAIL}</a></div>
       <address><b>digital voraus e.U.</b><br>Sonja Hagen<br>Hasnerstraße 124A/5/18<br>1160 Wien, Österreich</address>
       <img class="gp" src="img/google-partner.jpg" alt="Google Partner" width="110" height="105" loading="lazy">
@@ -226,8 +227,10 @@ def mock_insta():
 def mock_chat():
     return f"""<div class="m-c" aria-label="Beispiel einer Anzeige in ChatGPT">
   <p class="q">Welche Steuerberatung in Wien hilft bei einer Firmengründung?</p>
+  <p class="think" aria-hidden="true"><i></i><i></i><i></i></p>
   <p class="a">Achte bei der Auswahl auf Erfahrung mit Gründungen, transparente Pauschalen und digitale Zusammenarbeit. Hilfreich ist ein kostenloses Erstgespräch …</p>
   <div class="spons"><small>Gesponsert</small><b>Ihre Steuerberatung</b><span>Gründungspaket: Beratung, Buchhaltung und Jahresabschluss zum Fixpreis.</span><em>Termin vereinbaren ›</em></div>
+  <button class="replay" type="button" hidden>↻ Nochmal abspielen</button>
 </div>"""
 
 KPIS = [("Impressionen", 48210, "", "Wie oft Ihre Anzeigen gezeigt wurden"), ("Klicks", 1932, "", "Menschen, die auf Ihre Website kamen"),
@@ -272,7 +275,7 @@ ORG = {"@context": "https://schema.org", "@type": "ProfessionalService", "@id": 
 def home():
     body = f'''
 <section class="sec" id="home"><div class="w">
-  {sec_head("01", "Home", "Aus Mediadesignerin wird digital voraus.")}
+  {sec_head("01", "Willkommen", "Aus Mediadesignerin wird digital voraus.")}
   <div class="cols2">
     <div class="intro rv"><h3 class="h3big">Mehr Anfragen. <i>Planbar und messbar.</i></h3>
       <p>Ihre Kund:innen suchen auf Google, scrollen durch Instagram und fragen ChatGPT um Rat. Wir sorgen dafür, dass sie dabei <b>Ihr Unternehmen</b> finden, und zeigen Ihnen jeden Monat schwarz auf weiß, was Ihre Werbung gebracht hat.</p>
@@ -355,21 +358,26 @@ def home():
 </div></section>
 
 <section class="sec" id="referenzen"><div class="w">
-  {sec_head("05", "Referenzen", "Ein Auszug unserer Projekte der letzten Jahre.")}
+  {sec_head("05", "Referenzen", "Unternehmen, die wir in den letzten Jahren betreut haben.", "Vom Hotel bis zur Anwaltskanzlei, vom Möbelhaus bis zum Musiklabel: Wir kennen die Fragen vieler Branchen und wissen, was dort funktioniert. Filtern Sie nach Werbekanal.")}
   {referenzen()}
 </div></section>
 
 <section class="sec sky" id="ueber-uns"><div class="w">
   {sec_head("06", "Über uns", "Mit Kopf und Herz bei der Sache.")}
   {team()}
-  <div class="cols2 how">
-    <div class="rv"><h3>Wie wir arbeiten</h3><p>Voller Einsatz für Ihr Online-Marketing. Genauigkeit, Verlässlichkeit und ein hohes Qualitätsbewusstsein prägen unsere tägliche Arbeit. Wir betreuen kleinere und größere Unternehmen, denn jede Aufgabe braucht ihre eigene Lösung.</p></div>
-    <div class="rv"><h3>Klare Laufzeiten</h3><p>Sie wählen 4, 6 oder 12 Monate Betreuung: Je länger die Zusammenarbeit, desto günstiger der Monatspreis. Ihr Werbebudget weisen wir immer getrennt von unserem Honorar aus, damit Sie genau sehen, was wohin fließt. Durch laufende Weiterbildung arbeiten wir mit aktuellen Tools, Plattformen und KI-Systemen.</p></div>
+  <div class="get">
+    <h3 class="rv">Was Sie bei uns bekommen</h3>
+    <div class="get-g">
+      <article class="rv"><b>Eine feste Ansprechperson</b><p>Sie sprechen immer mit Sonja oder Andreas, nicht mit einem Callcenter oder wechselnden Junior-Teams.</p></article>
+      <article class="rv"><b>Ehrliche Beratung</b><p>Wenn sich ein Kanal für Sie nicht lohnt, sagen wir es Ihnen. Lieber weniger Werbung, die wirkt, als viel, die verpufft.</p></article>
+      <article class="rv"><b>Klare Kosten</b><p>Werbebudget und Honorar getrennt ausgewiesen, keine versteckten Gebühren. Laufzeit 4, 6 oder 12 Monate, je länger, desto günstiger.</p></article>
+      <article class="rv"><b>Immer auf dem neuesten Stand</b><p>Laufende Weiterbildung und Google-Partner-Zertifizierung: Sie profitieren von neuen Formaten wie ChatGPT Ads, sobald sie verfügbar sind.</p></article>
+    </div>
   </div>
 </div></section>
 
 <section class="sec" id="partner"><div class="w">
-  {sec_head("07", "Partner", "Full Service und noch mehr Know-how.")}
+  {sec_head("07", "Partner", "Alles aus einer Hand: Website, Video und Texte.", "Gute Werbung braucht eine gute Website, starke Bilder und die richtigen Worte. Dafür arbeiten wir mit erfahrenen Partnern zusammen, Sie haben trotzdem nur eine Ansprechperson.")}
   <div class="partners">
     <article class="rv"><h3>rematic media</h3><p>Webdesign und Programmierung: von der persönlichen Microsite bis zur internationalen Plattform. Websites, die technisch sauber, skalierbar und zukunftssicher gebaut sind.</p></article>
     <article class="rv"><h3>LIFESTYLE TV</h3><p>Professionelle Film- und Videoproduktion. Video ist aus dem Marketing nicht mehr wegzudenken; gemeinsam bekommen Ihre Videos mehr Reichweite und den richtigen Platz in Ihren Kampagnen.</p></article>
@@ -420,14 +428,18 @@ def ai():
     <div class="rv"><h3>Was sind AI Ads?</h3><p>AI Ads sind Anzeigen innerhalb von KI-Angeboten. ChatGPT Ads von OpenAI sind das bekannteste Beispiel: Die Anzeige erscheint unter einer passenden Antwort, klar als Werbung gekennzeichnet.</p>
       <p>Wir helfen Ihnen, früh einzusteigen und AI Ads sinnvoll mit Ihren Google- und Social-Ads-Kampagnen zu verbinden.</p>
       <div class="mock solo">{mock_chat()}</div><p class="small">Beispiel-Anzeige, Inhalte sind Muster.</p></div>
-    <div class="rv"><h3>Warum jetzt?</h3><p>Google Ads erreicht Menschen, wenn sie einen Begriff suchen. Social Ads erzeugen Aufmerksamkeit. <b>AI Ads erreichen Menschen, während sie recherchieren, vergleichen und sich entscheiden.</b></p>
-      <p>AI Ads ersetzen die anderen Kanäle nicht. Sie ergänzen sie um einen neuen Kontaktpunkt.</p></div>
+    <div class="rv"><h3>Was haben Sie davon?</h3><p>Google Ads erreicht Menschen, wenn sie einen Begriff suchen. Social Ads erzeugen Aufmerksamkeit. <b>AI Ads erreichen Menschen, während sie recherchieren, vergleichen und sich entscheiden.</b> Also genau dann, wenn eine Empfehlung am meisten zählt.</p>
+      <h3 style="margin-top:28px">Warum gerade jetzt?</h3>
+      <ul class="ck"><li>{ic("check")}<span><b>Wenig Konkurrenz:</b> Der Kanal ist neu, die meisten Mitbewerber sind noch nicht da.</span></li>
+        <li>{ic("check")}<span><b>Früh lernen:</b> Wer jetzt startet, weiß bald, welche Anzeigen in seiner Branche wirken.</span></li>
+        <li>{ic("check")}<span><b>Kleiner Einstieg:</b> Sie können mit einem überschaubaren Budget testen und nach den ersten Zahlen entscheiden.</span></li></ul>
+      <p>AI Ads ersetzen Google und Social Ads nicht, sie ergänzen sie um einen neuen Kontaktpunkt.</p></div>
   </div>
   <div class="note rv">{ic("spark", "ic big")}<div><b>Aktueller Stand</b>ChatGPT Ads wurden im August 2026 auf Österreich und weitere europäische Märkte ausgeweitet. Wir arbeiten bereits mit dem ChatGPT Ads Manager.</div></div>
 </div></section>
 
 <section class="sec cream2" id="leistungen"><div class="w">
-  {sec_head("02", "Leistungen", "Vorbereitung, Strategie &amp; Umsetzung")}
+  {sec_head("02", "Leistungen", "Wir übernehmen die Arbeit, Sie geben frei.")}
   <ul class="grid3 ck">{"".join(f"<li class='rv'>{ic('check')}{x}</li>" for x in leist)}</ul>
 </div></section>
 
@@ -456,7 +468,7 @@ def ai():
   {sec_head("05", "Über uns", "Gerne beraten wir Sie persönlich.")}
   {team()}
 </div></section>
-{kontakt("06", ("AI Ads", "Google Ads", "Social Ads", "Weiß ich noch nicht"), "Kontakt", "Bereit für die Zukunft, bevor sie da ist.")}'''
+{kontakt("06", ("ChatGPT Ads", "Google Ads", "Social Ads", "Weiß ich noch nicht"), "Kontakt", "Bereit für die Zukunft, bevor sie da ist.")}'''
     ld = {"@context": "https://schema.org", "@type": "Service", "name": "AI Ads (ChatGPT Ads) Betreuung", "provider": {"@id": DOMAIN + "/#org"},
           "areaServed": ["AT", "DE"], "serviceType": "Werbung in ChatGPT und KI-Plattformen"}
     page("ai-ads.html", "AI Ads & ChatGPT Ads für Unternehmen – digital voraus",

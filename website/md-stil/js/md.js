@@ -147,3 +147,32 @@
     if ('IntersectionObserver' in window) { const io = new IntersectionObserver(e => { if (e[0].isIntersecting) { go(); io.disconnect(); } }, { threshold: .3 }); io.observe(rep); } 
   }
 }
+
+/* ---------- ChatGPT-Anzeige: Frage tippen, Antwort schreiben, Anzeige einblenden ---------- */
+{
+  const red = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('.m-c').forEach(box => {
+    if (red || !('IntersectionObserver' in window)) return;
+    const q = box.querySelector('.q'), a = box.querySelector('.a'), ad = box.querySelector('.spons'), again = box.querySelector('.replay');
+    const Q = q.textContent, A = a.textContent;
+    box.style.minHeight = box.offsetHeight + 'px';
+    const wait = ms => new Promise(r => setTimeout(r, ms));
+    let run = 0;
+    const play = async () => {
+      const id = ++run; again.hidden = true;
+      box.classList.add('play'); q.textContent = ''; a.textContent = ''; ad.classList.remove('show');
+      await wait(400);
+      q.classList.add('typing');
+      for (const ch of Q) { if (id !== run) return; q.textContent += ch; await wait(38); }
+      q.classList.remove('typing'); await wait(350);
+      box.classList.add('thinking'); await wait(1100); box.classList.remove('thinking');
+      a.classList.add('typing');
+      for (const w of A.split(' ')) { if (id !== run) return; a.textContent += (a.textContent ? ' ' : '') + w; await wait(70); }
+      a.classList.remove('typing'); await wait(500);
+      ad.classList.add('show'); await wait(900); again.hidden = false;
+    };
+    again.addEventListener('click', play);
+    const io = new IntersectionObserver(e => { if (e[0].isIntersecting) { play(); io.disconnect(); } }, { threshold: .5 });
+    io.observe(box);
+  });
+}
