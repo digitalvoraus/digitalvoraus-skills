@@ -1,7 +1,7 @@
 {
   "name": "digitalvoraus",
-  "version": "1.0.0",
-  "description": "CI, Social-Post-Workflow und Kunden-Onboarding für digital voraus",
+  "version": "1.1.0",
+  "description": "CI, Social-Post-Workflow, Kunden-Onboarding und Google MCP (Analytics, Ads, Tag Manager) für digital voraus",
   "author": { "name": "digital voraus" },
   "homepage": "https://www.digitalvoraus.com"
 }
