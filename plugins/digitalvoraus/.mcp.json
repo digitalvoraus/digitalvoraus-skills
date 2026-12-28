@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "google-marketing": {
+      "command": "node",
+      "args": ["${CLAUDE_PLUGIN_ROOT}/google-mcp/dist/server.cjs"]
+    }
+  }
+}
