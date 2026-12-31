@@ -1,0 +1,230 @@
+<!-- digital voraus GEO-Check. In Elementor: Widget „HTML“, Container volle Breite, Innenabstand 0. Braucht das Plugin „digital voraus GEO-Check“. -->
+<div id="dvgc" data-ajax="/wp-admin/admin-ajax.php">
+<style>
+#dvgc{--navy:#18243c;--gold:#c3a16a;--creme:#f7f3ec;--ink:#18243c;--soft:#4a5468;--line:#ddd5c7;--red:#a3341f;--amber:#7a5b26;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.55;color:var(--ink);background:var(--creme);text-align:left}
+#dvgc *,#dvgc *::before,#dvgc *::after{box-sizing:border-box}
+#dvgc [hidden]{display:none!important}
+#dvgc h1,#dvgc h2,#dvgc h3,#dvgc p,#dvgc ul,#dvgc ol,#dvgc dl,#dvgc dd,#dvgc fieldset{margin:0;padding:0;border:0}
+#dvgc h1,#dvgc h2,#dvgc h3{font-family:Arial,Helvetica,sans-serif;font-weight:400;color:inherit;text-wrap:balance}
+#dvgc em{font-family:Georgia,"Times New Roman",serif;font-style:italic;color:var(--gold)}
+#dvgc .dv-in{max-width:1180px;margin:0 auto;padding-left:24px;padding-right:24px}
+#dvgc .dv-hero{background:var(--navy);color:var(--creme)}
+#dvgc .dv-hero .dv-in{padding-top:clamp(56px,8vw,104px);padding-bottom:clamp(56px,8vw,96px)}
+#dvgc h1{font-size:clamp(42px,7.2vw,92px);line-height:1.05;letter-spacing:-.026em;max-width:12em}
+#dvgc .dv-lead{font-size:clamp(18px,1.6vw,21px);max-width:34em;margin:26px 0 38px}
+#dvgc label{display:block;font-size:15px;font-weight:700;margin:0 0 8px;color:inherit}
+#dvgc .dv-row{display:flex;gap:12px;max-width:760px}
+#dvgc input[type=text],#dvgc input[type=email]{flex:1 1 auto;min-width:0;width:100%;height:58px;padding:0 18px;border:1px solid #8a8f9b;border-radius:0;background:#fff;color:var(--ink);font:400 17px/1.2 Arial,Helvetica,sans-serif;box-shadow:none}
+#dvgc input::placeholder{color:#5f6778;opacity:1}
+#dvgc button,#dvgc .dv-btn{flex:none;display:inline-flex;align-items:center;justify-content:center;min-height:58px;padding:0 28px;border:0;border-radius:0;background:var(--gold);color:var(--navy);font:700 16px/1.2 Arial,Helvetica,sans-serif;text-decoration:none;white-space:nowrap;cursor:pointer;transition:background-color .15s}
+#dvgc button:hover,#dvgc button:focus,#dvgc .dv-btn:hover,#dvgc .dv-btn:focus{background:#d6b981;color:var(--navy)}
+#dvgc button[disabled]{opacity:.65;cursor:progress}
+#dvgc :focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+#dvgc .dv-result :focus-visible{outline-color:var(--navy)}
+#dvgc .dv-small{font-size:14px;line-height:1.5}
+#dvgc .dv-hero .dv-small{margin-top:16px;color:#cdd1d9}
+#dvgc a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+#dvgc a.dv-btn{text-decoration:none}
+#dvgc .dv-msg{margin-top:16px;padding:12px 16px;max-width:760px;background:#fff;color:var(--red);font-size:16px}
+#dvgc .dv-hp{position:absolute!important;left:-9999px!important;width:1px;height:1px;overflow:hidden}
+#dvgc .dv-busy{margin-top:26px;max-width:760px}
+#dvgc .dv-track{height:3px;background:#3a465e;overflow:hidden;margin-bottom:12px}
+#dvgc .dv-track i{display:block;height:100%;width:35%;background:var(--gold);animation:dvgc-run 1.5s ease-in-out infinite}
+@keyframes dvgc-run{from{transform:translateX(-100%)}to{transform:translateX(290%)}}
+#dvgc .dv-result .dv-in{padding-top:clamp(48px,6vw,80px);padding-bottom:clamp(56px,7vw,96px)}
+#dvgc h2{font-size:clamp(30px,3.6vw,46px);line-height:1.13;letter-spacing:-.02em}
+#dvgc .dv-result h2{overflow-wrap:anywhere}
+#dvgc h2:focus{outline:none}
+#dvgc .dv-score{display:grid;grid-template-columns:minmax(230px,1fr) 2fr;gap:clamp(28px,5vw,72px);align-items:end;margin:32px 0 48px}
+#dvgc .dv-num{font-size:clamp(92px,12vw,148px);line-height:.9;letter-spacing:-.05em;font-variant-numeric:tabular-nums}
+#dvgc .dv-of{margin-top:14px}
+#dvgc .dv-result em{color:var(--amber)}
+#dvgc .dv-of em{display:block;font-size:26px;line-height:1.3}
+#dvgc .dv-bars{display:grid;gap:18px}
+#dvgc .dv-bars div{display:grid;grid-template-columns:1fr auto;gap:6px 16px}
+#dvgc .dv-bars dd{font-weight:700;font-variant-numeric:tabular-nums}
+#dvgc .dv-bars span{grid-column:1/-1;height:8px;background:var(--line)}
+#dvgc .dv-bars span i{display:block;height:100%;background:var(--navy)}
+#dvgc h3{font-size:22px;line-height:1.3;font-weight:700}
+#dvgc .dv-top{list-style:none;border-top:1px solid var(--line);margin:18px 0 0}
+#dvgc .dv-top li{display:grid;grid-template-columns:140px 1fr;gap:6px 24px;padding:20px 0;border-bottom:1px solid var(--line);margin:0}
+#dvgc .dv-top strong{font-size:14px;line-height:1.9;color:var(--amber)}
+#dvgc .dv-top .dv-fail{color:var(--red)}
+#dvgc .dv-top b{display:block;font-size:19px;line-height:1.35}
+#dvgc .dv-top p{overflow-wrap:anywhere}
+#dvgc .dv-mail{background:var(--navy);color:var(--creme);padding:clamp(28px,4.5vw,56px);margin-top:44px}
+#dvgc .dv-result .dv-mail em{color:var(--gold)}
+#dvgc .dv-mail p.dv-t{margin:14px 0 26px;max-width:38em}
+#dvgc .dv-mail :focus-visible{outline-color:var(--gold)}
+#dvgc .dv-check{display:flex;gap:12px;align-items:flex-start;font-weight:400;margin:18px 0 0;max-width:44em;cursor:pointer}
+#dvgc .dv-check input{flex:none;width:20px;height:20px;margin:1px 0 0;accent-color:var(--gold)}
+#dvgc .dv-mail .dv-small{margin-top:16px;max-width:52em;color:#cdd1d9}
+#dvgc .dv-note{margin-top:24px;color:var(--soft);max-width:52em}
+#dvgc button.dv-again{margin-top:24px;background:transparent;border:2px solid var(--navy)}
+#dvgc button.dv-again:hover,#dvgc button.dv-again:focus{background:var(--navy);color:var(--creme)}
+#dvgc .dv-what .dv-in{padding-top:clamp(56px,7vw,96px);padding-bottom:clamp(56px,7vw,96px)}
+#dvgc .dv-cols{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(28px,4vw,56px);margin-top:40px}
+#dvgc .dv-cols h3{padding-top:18px;border-top:2px solid var(--navy);margin-bottom:8px}
+#dvgc .dv-faq{border-top:1px solid var(--line);margin-top:clamp(56px,7vw,88px);padding-top:clamp(40px,5vw,64px);display:grid;grid-template-columns:1fr 2fr;gap:24px clamp(28px,5vw,72px)}
+#dvgc .dv-faq h3{margin-bottom:6px}
+#dvgc .dv-faq p{max-width:40em}
+#dvgc .dv-faq div>p+h3{margin-top:28px}
+@media(max-width:760px){
+#dvgc .dv-row{flex-direction:column}
+#dvgc .dv-row button{width:100%}
+#dvgc input[type=text],#dvgc input[type=email]{flex:none}
+#dvgc .dv-score,#dvgc .dv-cols,#dvgc .dv-faq{grid-template-columns:1fr}
+#dvgc .dv-top li{grid-template-columns:1fr}
+#dvgc .dv-mail{margin-left:-24px;margin-right:-24px;padding-left:24px;padding-right:24px}
+}
+@media(prefers-reduced-motion:reduce){#dvgc *{animation:none!important;transition:none!important}#dvgc .dv-track i{width:100%}}
+</style>
+
+<section class="dv-hero"><div class="dv-in">
+  <h1>Versteht KI <em>Ihre Website?</em></h1>
+  <p class="dv-lead">Prüfen Sie kostenlos, ob Google, ChatGPT und andere KI-Suchen Ihre Website gut lesen können. Das Ergebnis sehen Sie sofort. Die ganze Liste mit Änderungen kommt per E-Mail.</p>
+  <form id="dvgc-scan" novalidate>
+    <label for="dvgc-url">Ihre Webadresse</label>
+    <div class="dv-row">
+      <input type="text" id="dvgc-url" name="url" inputmode="url" autocomplete="url" autocapitalize="none" spellcheck="false" maxlength="300" placeholder="www.ihre-website.at" aria-describedby="dvgc-info">
+      <button type="submit">Website prüfen</button>
+    </div>
+    <div class="dv-hp" aria-hidden="true"><label for="dvgc-hp">Nicht ausfüllen</label><input type="text" id="dvgc-hp" name="firma_web" tabindex="-1" autocomplete="off"></div>
+    <p class="dv-small" id="dvgc-info">Dauert meist unter 30 Sekunden. Wir lesen nur öffentliche Seiten.</p>
+  </form>
+  <div class="dv-busy" id="dvgc-busy" role="status" hidden><div class="dv-track"><i></i></div><span>Wir lesen Startseite, Unterseiten und Regeln für KI-Suchen …</span></div>
+  <p class="dv-msg" id="dvgc-err" role="alert" hidden></p>
+  <noscript><p class="dv-msg">Bitte aktivieren Sie JavaScript, um den Check zu starten.</p></noscript>
+</div></section>
+
+<section class="dv-result" id="dvgc-result" hidden><div class="dv-in">
+  <h2 tabindex="-1" id="dvgc-head"></h2>
+  <div class="dv-score">
+    <div><div class="dv-num" id="dvgc-num"></div><p class="dv-of">von 100 Punkten <em id="dvgc-level"></em></p></div>
+    <dl class="dv-bars" id="dvgc-bars"></dl>
+  </div>
+  <h3 id="dvgc-toph"></h3>
+  <ul class="dv-top" id="dvgc-top"></ul>
+
+  <div class="dv-mail">
+    <div id="dvgc-mailbox">
+      <h2>Ihre Liste mit <em>allen Änderungen</em></h2>
+      <p class="dv-t" id="dvgc-rest"></p>
+      <form id="dvgc-mail" novalidate>
+        <label for="dvgc-email">Ihre E-Mail-Adresse</label>
+        <div class="dv-row">
+          <input type="email" id="dvgc-email" name="email" autocomplete="email" maxlength="200" placeholder="name@firma.at">
+          <button type="submit">Liste senden</button>
+        </div>
+        <label class="dv-check"><input type="checkbox" id="dvgc-ok" name="kontakt" value="1"><span>Ja, digital voraus darf mich per E-Mail zu meinem Ergebnis kontaktieren. Freiwillig und jederzeit widerrufbar.</span></label>
+        <p class="dv-small">Wir nutzen Ihre Adresse, um die Auswertung zu senden, und behalten eine Kopie der Anfrage. Mehr in der <a href="/datenschutz/">Datenschutzerklärung</a>.</p>
+      </form>
+      <p class="dv-msg" id="dvgc-mailerr" role="alert" hidden></p>
+    </div>
+    <div id="dvgc-done" role="status" tabindex="-1" hidden>
+      <h2>Ihre Liste ist <em>unterwegs.</em></h2>
+      <p class="dv-t">Sehen Sie in ein paar Minuten in Ihr Postfach, auch in den Spam-Ordner. Möchten Sie die Punkte gleich besprechen?</p>
+      <a class="dv-btn" href="/anfrage/">Erstgespräch anfragen</a>
+    </div>
+  </div>
+  <p class="dv-small dv-note">Der Check prüft technische und inhaltliche Voraussetzungen. Er misst keine Google-Plätze und keine tatsächlichen Nennungen in KI-Antworten.</p>
+  <button type="button" class="dv-again" id="dvgc-again">Andere Website prüfen</button>
+</div></section>
+
+<section class="dv-what"><div class="dv-in">
+  <h2>Was wir prüfen</h2>
+  <div class="dv-cols">
+    <div><h3>Technik</h3><p>Dürfen Suchmaschinen Ihre Seiten lesen? Wir prüfen Verschlüsselung, Sperren, Sitemap, Handy-Vorbereitung und Antwortzeit.</p></div>
+    <div><h3>Inhalt</h3><p>Ist klar, was Sie anbieten? Wir prüfen Titel, Beschreibungen, Überschriften, Texte, Bilder und Links.</p></div>
+    <div><h3>KI-Lesbarkeit</h3><p>Verstehen KI-Suchen, wer Sie sind? Wir prüfen Zugang für KI-Suchen, Firmendaten, Fragen und Referenzen.</p></div>
+  </div>
+  <div class="dv-faq">
+    <h2>Kurz erklärt</h2>
+    <div>
+      <h3>Was ist GEO?</h3><p>GEO steht für Generative Engine Optimization. Gemeint sind Maßnahmen, damit KI-Suchen wie ChatGPT eine Website lesen, verstehen und als Quelle nennen können.</p>
+      <h3>Was kostet der Check?</h3><p>Nichts. Sie bekommen Ergebnis und Änderungsliste kostenlos.</p>
+      <h3>Garantiert eine hohe Punktzahl gute Platzierungen?</h3><p>Nein. Der Check zeigt, ob die Grundlagen stimmen. Platzierungen hängen auch von Mitbewerb, Bekanntheit und Inhalten ab.</p>
+    </div>
+  </div>
+</div></section>
+
+<script>
+(function(){
+  var root=document.getElementById('dvgc');
+  if(!root||root.dataset.ready)return;
+  root.dataset.ready='1';
+  var $=function(id){return document.getElementById('dvgc-'+id)},reportId='';
+  function show(el,on){el.hidden=!on}
+  function error(el,text){el.textContent=text||'';show(el,!!text)}
+  function make(tag,text,cls){var e=document.createElement(tag);if(text!=null)e.textContent=text;if(cls)e.className=cls;return e}
+  function goto(el){el.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});el.focus({preventScroll:true})}
+  function send(action,data){
+    var body=new URLSearchParams(data);body.set('action','dvgc_'+action);
+    var stop=new AbortController(),timer=setTimeout(function(){stop.abort()},60000);
+    return fetch(root.dataset.ajax,{method:'POST',body:body,credentials:'same-origin',signal:stop.signal})
+      .then(function(r){return r.json()})
+      .catch(function(){throw new Error('Die Verbindung hat nicht geklappt. Bitte versuchen Sie es noch einmal.')})
+      .then(function(j){
+        if(!j||!j.success)throw new Error(j&&j.data&&j.data.message||'Das hat nicht geklappt. Bitte versuchen Sie es noch einmal.');
+        return j.data||{};
+      }).finally(function(){clearTimeout(timer)});
+  }
+  function busy(form,on){form.querySelector('button').disabled=on}
+
+  $('scan').addEventListener('submit',function(e){
+    e.preventDefault();
+    var form=this,url=$('url').value.trim();
+    error($('err'));
+    if(!url){error($('err'),'Bitte geben Sie Ihre Webadresse ein.');$('url').focus();return}
+    show($('result'),false);show($('busy'),true);busy(form,true);
+    send('scan',{url:url,firma_web:$('hp').value}).then(render).catch(function(x){error($('err'),x.message)})
+      .finally(function(){show($('busy'),false);busy(form,false)});
+  });
+
+  function render(d){
+    reportId=d.id;
+    $('head').textContent='Ergebnis für '+d.host;
+    $('num').textContent=d.score;
+    $('level').textContent=d.level;
+    $('bars').textContent='';
+    d.groups.forEach(function(g){
+      var row=make('div'),bar=make('span'),fill=make('i');
+      fill.style.width=g.score+'%';bar.setAttribute('aria-hidden','true');bar.appendChild(fill);
+      row.append(make('dt',g.name),make('dd',g.score),bar);$('bars').appendChild(row);
+    });
+    $('toph').textContent=!d.todo?'Keine offenen Punkte gefunden':d.todo===1?'Ein Punkt ist offen':d.todo<=3?'Diese Punkte sind offen':'Die 3 wichtigsten von '+d.todo+' offenen Punkten';
+    $('top').textContent='';show($('top'),d.todo>0);
+    d.top.forEach(function(t){
+      var li=make('li'),box=make('div');
+      box.append(make('b',t.title),make('p',t.finding));
+      li.append(make('strong',t.status==='fail'?'Zuerst ändern':'Verbessern',t.status==='fail'?'dv-fail':''),box);
+      $('top').appendChild(li);
+    });
+    $('rest').textContent=d.todo
+      ?(d.todo===1?'Die Liste erklärt den offenen Punkt':'Die Liste erklärt '+(d.todo===2?'beide offenen Punkte':'alle '+d.todo+' offenen Punkte'))+' und zeigt Schritt für Schritt, was zu tun ist. Als E-Mail und als PDF zum Weitergeben.'
+      :'Sie bekommen die Übersicht aller geprüften Punkte als E-Mail und als PDF.';
+    show($('mailbox'),true);show($('done'),false);error($('mailerr'));
+    show($('result'),true);goto($('head'));
+  }
+
+  $('mail').addEventListener('submit',function(e){
+    e.preventDefault();
+    var form=this,mail=$('email');
+    error($('mailerr'));
+    if(!mail.value.trim()||!mail.checkValidity()){error($('mailerr'),'Bitte geben Sie eine gültige E-Mail-Adresse ein.');mail.focus();return}
+    busy(form,true);
+    send('mail',{id:reportId,email:mail.value.trim(),kontakt:$('ok').checked?'1':'',firma_web:$('hp').value})
+      .then(function(){
+        show($('mailbox'),false);show($('done'),true);$('done').focus({preventScroll:true});
+        (window.dataLayer=window.dataLayer||[]).push({event:'geo_check_lead'});
+      })
+      .catch(function(x){error($('mailerr'),x.message)})
+      .finally(function(){busy(form,false)});
+  });
+
+  $('again').addEventListener('click',function(){
+    show($('result'),false);$('url').value='';goto($('url'));
+  });
+})();
+</script>
+</div>
