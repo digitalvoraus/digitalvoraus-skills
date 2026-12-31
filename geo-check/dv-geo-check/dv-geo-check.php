@@ -2,7 +2,7 @@
 /**
  * Plugin Name: digital voraus GEO-Check
  * Description: Prüft Websites auf Google- und KI-Lesbarkeit. Zeigt einen Teil sofort, schickt die ganze Liste per E-Mail mit PDF.
- * Version: 1.1.0
+ * Version: 1.2.0
  * Requires at least: 6.0
  * Requires PHP: 7.4
  * Author: digital voraus
@@ -20,6 +20,7 @@ defined( 'DVGC_MAILS_PRO_TAG' ) || define( 'DVGC_MAILS_PRO_TAG', 5 );           
 
 require_once __DIR__ . '/inc/class-dvgc-fetcher.php';
 require_once __DIR__ . '/inc/class-dvgc-scanner.php';
+require_once __DIR__ . '/inc/class-dvgc-drafts.php';
 require_once __DIR__ . '/inc/class-dvgc-report.php';
 
 foreach ( array( 'scan', 'mail' ) as $dvgc_action ) {
@@ -75,7 +76,7 @@ function dvgc_ajax_scan() {
 		dvgc_fail( $report->get_error_message(), 422 );
 	}
 	$id = wp_generate_password( 32, false );
-	set_transient( 'dvgc_r2_' . $id, $report, 2 * HOUR_IN_SECONDS );
+	set_transient( 'dvgc_r3_' . $id, $report, 2 * HOUR_IN_SECONDS );
 	wp_send_json_success( DVGC_Report::teaser( $report ) + array( 'id' => $id ) );
 }
 
@@ -84,7 +85,7 @@ function dvgc_ajax_mail() {
 	nocache_headers();
 	$id     = dvgc_post( 'id' );
 	$email  = sanitize_email( dvgc_post( 'email' ) );
-	$report = preg_match( '/^[A-Za-z0-9]{32}$/', $id ) ? get_transient( 'dvgc_r2_' . $id ) : false;
+	$report = preg_match( '/^[A-Za-z0-9]{32}$/', $id ) ? get_transient( 'dvgc_r3_' . $id ) : false;
 	if ( '' !== dvgc_post( 'firma_web' ) ) {
 		dvgc_fail( 'Die E-Mail konnte nicht gesendet werden.' );
 	}
@@ -99,6 +100,7 @@ function dvgc_ajax_mail() {
 		|| ! dvgc_limit( 'mailip', dvgc_ip(), 10, DAY_IN_SECONDS ) ) {
 		dvgc_fail( 'Die Auswertung wurde schon gesendet. Bitte sehen Sie auch im Spam-Ordner nach.', 429 );
 	}
+	$report['drafts'] = DVGC_Drafts::build( $report );
 	if ( ! DVGC_Report::send( $report, $email, '1' === dvgc_post( 'kontakt' ) ) ) {
 		dvgc_fail( 'Die E-Mail konnte nicht gesendet werden. Bitte schreiben Sie uns an ' . DVGC_EMPFAENGER . '.', 500 );
 	}

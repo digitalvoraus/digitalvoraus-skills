@@ -138,6 +138,8 @@ class DVGC_Report {
 	}
 
 	private static function t( $text ) {
+		// Emojis und Symbole kennt die PDF-Schrift nicht.
+		$text = trim( preg_replace( '/[\x{2190}-\x{21FF}\x{2300}-\x{2BFF}\x{FE00}-\x{FE0F}\x{200D}\x{1F000}-\x{1FAFF}]+ ?/u', '', $text ) );
 		$out = @iconv( 'UTF-8', 'windows-1252//TRANSLIT//IGNORE', $text );
 		return false === $out ? mb_convert_encoding( $text, 'Windows-1252', 'UTF-8' ) : $out;
 	}
@@ -194,6 +196,9 @@ class DVGC_Report {
 			'Referenzen mit Zahlen: vorhanden und auf der richtigen Website?',
 			'Zugang zur Google Search Console anfragen.',
 		) ) );
+		if ( ! empty( $report['drafts'] ) ) {
+			self::drafts( $p, $report['drafts'] );
+		}
 		return $p;
 	}
 
@@ -256,5 +261,25 @@ class DVGC_Report {
 		}
 		$p->item( '', self::t( 'So geht es weiter' ), self::t( 'Wir gehen die Liste gern mit Ihnen durch. Das 10-Minuten-Erstgespräch ist kostenlos: ' . DVGC_KONTAKT_URL ), self::t( self::HINT . ' Geprüft am ' . $report['date'] . '.' ) );
 		return $p;
+	}
+
+	/** Texte und Code zum Kopieren. Nur in der internen Liste. */
+	private static function drafts( $p, $d ) {
+		$p->AddPage();
+		$p->headline( self::t( 'Titel und Beschreibungen je Seite' ), self::t( 'Automatische Entwürfe aus den Texten der Kundenwebsite. Vor der Weitergabe lesen und anpassen. Was wir nicht wissen, steht in [eckigen Klammern]. In WordPress mit Yoast: Seite bearbeiten, Yoast SEO, Suchergebnis-Vorschau.' ) );
+		foreach ( $d['pages'] as $x ) {
+			$p->page_texts( self::t( $x['path'] ), array(
+				array( 'Titel', self::t( $x['title'] ), mb_strlen( $x['title'] ), self::t( $x['tprob'] ), self::t( $x['tnew'] ), mb_strlen( $x['tnew'] ) ),
+				array( 'Beschreibung', self::t( $x['desc'] ), mb_strlen( $x['desc'] ), self::t( $x['dprob'] ), self::t( $x['dnew'] ), mb_strlen( $x['dnew'] ) ),
+			) );
+		}
+		$p->AddPage();
+		$p->headline( self::t( 'Firmendaten als Schema' ), self::t( 'Auf der Startseite einfügen, in Elementor mit dem Widget „HTML“. Die Angaben stammen von der Website und aus dem Impressum. Bitte jede Zeile prüfen und die Klammern ersetzen. „LocalBusiness“ passt für Betriebe mit Standort, sonst „Organization“ verwenden. Gibt ein SEO-Plugin schon Firmendaten aus, dort ergänzen statt doppelt einbauen.' ) );
+		$p->code( self::t( $d['schema'] ) );
+		if ( $d['robots'] ) {
+			$p->headline( self::t( 'Zugang in der robots.txt öffnen' ), self::t( 'Diese Suchen sind gesperrt. Block in die robots.txt einfügen und vorhandene Sperren für dieselben Namen löschen.' ) );
+			$p->code( self::t( $d['robots'] ) );
+		}
+		$p->headline( self::t( 'Nach dem Einbau prüfen' ), self::t( "Schema: https://validator.schema.org/\nGoogle-Darstellung: https://search.google.com/test/rich-results\nDanach die geänderten Seiten in der Google Search Console neu prüfen lassen." ) );
 	}
 }

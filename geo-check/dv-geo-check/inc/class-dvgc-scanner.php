@@ -62,12 +62,20 @@ class DVGC_Scanner {
 		$this->ki( $home, $page, $pages, $robots, $origin );
 		$this->intern( $page, $pages, $host );
 
-		return $this->result( $host, 1 + count( $pages ) );
+		$result          = $this->result( $host, 1 + count( $pages ) );
+		$result['draft'] = array(
+			'pages'  => array_map( array( 'DVGC_Drafts', 'slim' ), array_merge( array( $page ), $pages ) ),
+			'home'   => array( 'url' => $page['url'], 'links' => array_slice( $page['links'], 0, 250 ) ),
+			'org'    => $page['org'],
+			'site'   => $page['site'],
+			'robots' => self::robots_txt( $robots ),
+		);
+		return $result;
 	}
 
 	/* ---------- Seite lesen ---------- */
 
-	private static function parse( $res ) {
+	public static function parse( $res ) {
 		if ( '' === trim( $res['body'] ) || false === stripos( $res['body'], '<html' ) ) {
 			return null;
 		}
@@ -105,6 +113,9 @@ class DVGC_Scanner {
 			'links'     => array(),
 			'schema'    => array(),
 			'sameas'    => false,
+			'site'      => $text( '//meta[@property="og:site_name"]/@content' ),
+			'org'       => array(),
+			'paras'     => array(),
 			'imgs'      => $x->query( '//img' )->length,
 			'noalt'     => $x->query( '//img[not(@alt)]' )->length,
 		);
@@ -127,6 +138,12 @@ class DVGC_Scanner {
 		foreach ( $x->query( '//h1|//h2|//h3|//h4|//summary' ) as $h ) {
 			$p['heads'][] = array( $h->nodeName, trim( preg_replace( '/\s+/u', ' ', $h->nodeValue ) ) );
 		}
+		foreach ( $x->query( '//p[not(ancestor::footer or ancestor::nav or ancestor::header or ancestor::form or ancestor::aside)]' ) as $n ) {
+			$t = trim( preg_replace( '/\s+/u', ' ', $n->nodeValue ) );
+			if ( mb_strlen( $t ) >= 50 && count( $p['paras'] ) < 12 ) {
+				$p['paras'][] = mb_substr( $t, 0, 500 );
+			}
+		}
 		$parts = array();
 		foreach ( $x->query( '//body//text()' ) as $t ) {
 			$parts[] = $t->nodeValue;
@@ -146,6 +163,24 @@ class DVGC_Scanner {
 					$p['schema'][ $t ] = true;
 				}
 			}
+			// Firmendaten merken, der Eintrag mit den meisten Angaben gewinnt.
+			$types = implode( ' ', array_filter( (array) $node['@type'], 'is_string' ) );
+			if ( preg_match( '/Organization|Business|Corporation|Store|Service|Restaurant|Hotel/', $types ) && ! empty( $node['name'] ) && is_string( $node['name'] ) && 'Service' !== $types ) {
+				$org = array( 'name' => $node['name'] );
+				foreach ( array( 'telephone', 'email' ) as $k ) {
+					if ( ! empty( $node[ $k ] ) && is_string( $node[ $k ] ) ) {
+						$org[ $k ] = $node[ $k ];
+					}
+				}
+				$logo = isset( $node['logo'] ) ? $node['logo'] : '';
+				$logo = is_array( $logo ) && isset( $logo['url'] ) ? $logo['url'] : $logo;
+				if ( is_string( $logo ) && preg_match( '#^https?://#', $logo ) ) {
+					$org['logo'] = $logo;
+				}
+				if ( count( $org ) > count( $p['org'] ) ) {
+					$p['org'] = $org;
+				}
+			}
 			// Nur Angaben zum Unternehmen selbst zählen, nicht zu Autoren.
 			if ( ! empty( $node['sameAs'] ) && ! in_array( 'Person', (array) $node['@type'], true ) ) {
 				$p['sameas'] = true;
@@ -161,17 +196,18 @@ class DVGC_Scanner {
 		}
 	}
 
-	private static function same_host( $a, $b ) {
+	public static function same_host( $a, $b ) {
 		return preg_replace( '/^www\./', '', strtolower( (string) $a ) ) === preg_replace( '/^www\./', '', strtolower( (string) $b ) );
 	}
 
-	private function subpages( $page, $host ) {
+	/** Interne Links einer Seite, ohne Rechtliches, Dateien und Shop-Funktionen. */
+	public static function candidates( $page, $host ) {
 		$urls = array();
 		foreach ( $page['links'] as $l ) {
 			if ( '' === $l[0] || preg_match( '/^(#|mailto:|tel:|javascript:|data:)/i', $l[0] ) ) {
 				continue;
 			}
-			$u = strtok( WP_Http::make_absolute_url( $l[0], $page['url'] ), '#' );
+			$u    = strtok( WP_Http::make_absolute_url( $l[0], $page['url'] ), '#' );
 			$path = (string) wp_parse_url( $u, PHP_URL_PATH );
 			if ( ! self::same_host( wp_parse_url( $u, PHP_URL_HOST ), $host ) || false !== strpos( $u, '?' )
 				|| '' === trim( $path, '/' ) || untrailingslashit( $u ) === untrailingslashit( $page['url'] )
@@ -180,6 +216,11 @@ class DVGC_Scanner {
 			}
 			$urls[ untrailingslashit( $u ) ] = $u;
 		}
+		return $urls;
+	}
+
+	private function subpages( $page, $host ) {
+		$urls  = self::candidates( $page, $host );
 		$pages = array();
 		$tries = 0;
 		foreach ( $urls as $u ) {
@@ -264,7 +305,7 @@ class DVGC_Scanner {
 		}
 
 		if ( preg_match( '/\b(noindex|none)\b/', $page['robots'] ) ) {
-			$this->add( self::ALL, 3, 'fail', 'Startseite für Suchen gesperrt', 'Die Startseite trägt den Hinweis „noindex“. Google, ChatGPT und andere Suchen sollen sie dann nicht anzeigen.', 'Den Eintrag „noindex“ entfernen. In WordPress: Einstellungen → Lesen → „Suchmaschinen davon abhalten“ ausschalten, danach das SEO-Plugin prüfen.', true );
+			$this->add( self::ALL, 3, 'fail', 'Startseite für Suchen gesperrt', 'Die Startseite trägt den Hinweis „noindex“. Google, ChatGPT und andere Suchen sollen sie dann nicht anzeigen.', 'Den Eintrag „noindex“ entfernen. In WordPress: Einstellungen > Lesen > „Suchmaschinen davon abhalten“ ausschalten, danach das SEO-Plugin prüfen.', true );
 		} else {
 			$this->add( self::ALL, 3, 'ok', 'Startseite darf in Suchergebnisse', 'Kein „noindex“ gefunden.' );
 		}
@@ -534,7 +575,7 @@ class DVGC_Scanner {
 
 	/* ---------- Nur für die interne To-do-Liste ---------- */
 
-	private static function path( $url ) {
+	public static function path( $url ) {
 		return (string) wp_parse_url( $url, PHP_URL_PATH );
 	}
 

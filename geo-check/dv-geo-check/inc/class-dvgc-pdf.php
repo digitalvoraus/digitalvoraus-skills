@@ -108,4 +108,74 @@ class DVGC_PDF extends FPDF {
 			$this->Cell( 0, 7, $i, 0, 1 );
 		}
 	}
+
+	public function headline( $title, $text ) {
+		if ( $this->GetY() + 40 > $this->PageBreakTrigger ) {
+			$this->AddPage();
+		}
+		$this->SetTextColor( 24, 36, 60 );
+		$this->SetFont( 'Helvetica', 'B', 17 );
+		$this->MultiCell( 0, 8, $title, 0, 'L' );
+		$this->Ln( 1 );
+		$this->SetFont( 'Helvetica', '', 10 );
+		$this->MultiCell( 0, 5, $text, 0, 'L' );
+		$this->Ln( 5 );
+	}
+
+	/** Eine Seite: je Zeile array( Name, jetzt, Länge, Problem, neu, Länge ). */
+	public function page_texts( $path, $rows ) {
+		$h = 14;
+		foreach ( $rows as $r ) {
+			$h += 7 + $this->height( $r[1], 4.8, '', 9.5, 166 ) + ( '' !== $r[4] ? 12 + $this->height( $r[4], 5.2, '', 10.5, 160 ) : 0 );
+		}
+		if ( $this->GetY() + $h > $this->PageBreakTrigger ) {
+			$this->AddPage();
+		}
+		$this->SetDrawColor( 221, 213, 199 );
+		$this->Line( 20, $this->GetY(), 190, $this->GetY() );
+		$this->Ln( 3 );
+		$this->SetTextColor( 24, 36, 60 );
+		$this->SetFont( 'Helvetica', 'B', 12 );
+		$this->MultiCell( 0, 6, $path, 0, 'L' );
+		foreach ( $rows as $r ) {
+			$this->Ln( 1.5 );
+			$this->SetFont( 'Helvetica', 'B', 9 );
+			$this->SetTextColor( 122, 91, 38 );
+			$this->Cell( 0, 5, $r[0] . ' jetzt' . ( $r[2] ? ', ' . $r[2] . ' Zeichen' : '' ) . ': ' . ( '' === $r[3] ? 'passt so' : $r[3] ), 0, 1 );
+			$this->SetTextColor( 24, 36, 60 );
+			if ( '' !== $r[1] ) {
+				$this->SetFont( 'Helvetica', '', 9.5 );
+				$this->MultiCell( 0, 4.8, $r[1], 0, 'L' );
+			}
+			if ( '' !== $r[4] ) {
+				$this->Ln( 1 );
+				$this->SetFillColor( 247, 243, 236 );
+				$this->SetFont( 'Helvetica', 'B', 9 );
+				$this->Cell( 0, 6, '  Entwurf, ' . $r[5] . ' Zeichen', 0, 1, 'L', true );
+				$this->SetFont( 'Helvetica', '', 10.5 );
+				$this->cMargin = 3;
+				$this->MultiCell( 0, 5.2, $r[4], 0, 'L', true );
+				$this->cMargin = 1;
+				$this->Ln( 1 );
+			}
+		}
+		$this->Ln( 4 );
+	}
+
+	/** Code ohne Umbruch in der Zeile, damit er nach dem Kopieren gültig bleibt. */
+	public function code( $text ) {
+		$lines = explode( "\n", $text );
+		$size  = max( 5, min( 9, 164 / max( 1, max( array_map( 'strlen', $lines ) ) ) / 0.6 * 72 / 25.4 ) );
+		$this->SetFont( 'Courier', '', $size );
+		$this->SetTextColor( 24, 36, 60 );
+		$this->SetFillColor( 247, 243, 236 );
+		$this->Cell( 0, 3, '', 0, 1, 'L', true );
+		$this->cMargin = 3;
+		foreach ( $lines as $l ) {
+			$this->Cell( 0, 4.6, $l, 0, 1, 'L', true );
+		}
+		$this->cMargin = 1;
+		$this->Cell( 0, 3, '', 0, 1, 'L', true );
+		$this->Ln( 8 );
+	}
 }

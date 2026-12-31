@@ -12,7 +12,7 @@ Besucher geben ihre Webadresse ein, sehen sofort je eine Antwort für Google, Ch
 
 Kommt keine E-Mail an oder landet sie im Spam: SMTP-Plugin einrichten und über das Postfach `kontakt@digitalvoraus.com` senden.
 
-## Update von 1.0
+## Update
 
 1. Neue `dv-geo-check.zip` hochladen, „Aktuelle durch hochgeladene ersetzen“ wählen.
 2. Im HTML-Widget den alten Inhalt ganz durch den neuen `elementor-geo-check.html` ersetzen.
@@ -35,7 +35,7 @@ define( 'DVGC_MAILS_PRO_TAG', 5 );      // je E-Mail-Adresse
 
 - Auswertungen liegen 2 Stunden als Transient in WordPress, ohne E-Mail-Adresse.
 - Für Limits werden nur Hashes von IP- und E-Mail-Adresse gespeichert, höchstens 1 Tag.
-- Jede Anfrage geht als Kopie an `DVGC_EMPFAENGER`. Darin steht, ob Kontaktaufnahme erlaubt ist. Im Anhang: interne To-do-Liste nach Priorität und das Kunden-PDF.
+- Jede Anfrage geht als Kopie an `DVGC_EMPFAENGER`. Darin steht, ob Kontaktaufnahme erlaubt ist. Im Anhang: interne To-do-Liste nach Priorität und das Kunden-PDF. Die interne Liste enthält Entwürfe für Titel, Beschreibungen (bis zu 12 Seiten) und Schema. Der Kunde bekommt diese Entwürfe nicht.
 - Nach dem Versand meldet die Seite `geo_check_lead` an den `dataLayer` (Google Tag Manager), ohne persönliche Daten.
 
 ## Textvorschlag für die Datenschutzerklärung

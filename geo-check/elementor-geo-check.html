@@ -210,14 +210,14 @@
     var form=this,mail=$('email');
     error($('mailerr'));
     if(!mail.value.trim()||!mail.checkValidity()){error($('mailerr'),'Bitte geben Sie eine gültige E-Mail-Adresse ein.');mail.focus();return}
-    busy(form,true);
+    busy(form,true);form.querySelector('button').textContent='Wird erstellt …';
     send('mail',{id:reportId,email:mail.value.trim(),kontakt:$('ok').checked?'1':'',firma_web:$('hp').value})
       .then(function(){
         show($('mailbox'),false);show($('done'),true);$('done').focus({preventScroll:true});
         (window.dataLayer=window.dataLayer||[]).push({event:'geo_check_lead'});
       })
       .catch(function(x){error($('mailerr'),x.message)})
-      .finally(function(){busy(form,false)});
+      .finally(function(){busy(form,false);form.querySelector('button').textContent='Liste senden'});
   });
 
   $('again').addEventListener('click',function(){
