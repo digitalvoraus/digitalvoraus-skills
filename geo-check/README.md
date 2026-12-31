@@ -1,6 +1,6 @@
 # GEO-Check für digitalvoraus.com
 
-Besucher geben ihre Webadresse ein, sehen sofort Punkte und die 3 wichtigsten Probleme und bekommen die ganze Liste per E-Mail mit PDF.
+Besucher geben ihre Webadresse ein, sehen sofort je eine Antwort für Google, ChatGPT und andere KI-Suchen plus die 3 wichtigsten Probleme und bekommen die ganze Liste per E-Mail mit PDF.
 
 ## Einbau
 
@@ -12,6 +12,13 @@ Besucher geben ihre Webadresse ein, sehen sofort Punkte und die 3 wichtigsten Pr
 
 Kommt keine E-Mail an oder landet sie im Spam: SMTP-Plugin einrichten und über das Postfach `kontakt@digitalvoraus.com` senden.
 
+## Update von 1.0
+
+1. Neue `dv-geo-check.zip` hochladen, „Aktuelle durch hochgeladene ersetzen“ wählen.
+2. Im HTML-Widget den alten Inhalt ganz durch den neuen `elementor-geo-check.html` ersetzen.
+
+Immer beides zusammen aktualisieren.
+
 ## Einstellungen
 
 Optional in `wp-config.php`, vor „That's all“:
@@ -21,14 +28,14 @@ define( 'DVGC_EMPFAENGER', 'kontakt@digitalvoraus.com' ); // Absender und Kopie 
 define( 'DVGC_KONTAKT_URL', 'https://www.digitalvoraus.com/anfrage/' );
 define( 'DVGC_CHECKS_PRO_STUNDE', 6 );  // je Besucher
 define( 'DVGC_CHECKS_PRO_TAG', 300 );   // gesamt
-define( 'DVGC_MAILS_PRO_TAG', 3 );      // je E-Mail-Adresse
+define( 'DVGC_MAILS_PRO_TAG', 5 );      // je E-Mail-Adresse
 ```
 
 ## Daten
 
 - Auswertungen liegen 2 Stunden als Transient in WordPress, ohne E-Mail-Adresse.
 - Für Limits werden nur Hashes von IP- und E-Mail-Adresse gespeichert, höchstens 1 Tag.
-- Jede Anfrage geht als Kopie an `DVGC_EMPFAENGER`. Darin steht, ob Kontaktaufnahme erlaubt ist.
+- Jede Anfrage geht als Kopie an `DVGC_EMPFAENGER`. Darin steht, ob Kontaktaufnahme erlaubt ist. Im Anhang: interne To-do-Liste nach Priorität und das Kunden-PDF.
 - Nach dem Versand meldet die Seite `geo_check_lead` an den `dataLayer` (Google Tag Manager), ohne persönliche Daten.
 
 ## Textvorschlag für die Datenschutzerklärung

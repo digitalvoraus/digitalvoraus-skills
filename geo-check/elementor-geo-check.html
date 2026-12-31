@@ -1,16 +1,16 @@
 <!-- digital voraus GEO-Check. In Elementor: Widget „HTML“, Container volle Breite, Innenabstand 0. Braucht das Plugin „digital voraus GEO-Check“. -->
 <div id="dvgc" data-ajax="/wp-admin/admin-ajax.php">
 <style>
-#dvgc{--navy:#18243c;--gold:#c3a16a;--creme:#f7f3ec;--ink:#18243c;--soft:#4a5468;--line:#ddd5c7;--red:#a3341f;--amber:#7a5b26;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.55;color:var(--ink);background:var(--creme);text-align:left}
+#dvgc{--navy:#18243c;--gold:#c3a16a;--creme:#f7f3ec;--ink:#18243c;--soft:#4a5468;--line:#ddd5c7;--red:#a3341f;--amber:#7a5b26;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.55;color:var(--ink);background:var(--creme);text-align:left;text-transform:none;letter-spacing:normal;width:100%}
 #dvgc *,#dvgc *::before,#dvgc *::after{box-sizing:border-box}
 #dvgc [hidden]{display:none!important}
 #dvgc h1,#dvgc h2,#dvgc h3,#dvgc p,#dvgc ul,#dvgc ol,#dvgc dl,#dvgc dd,#dvgc fieldset{margin:0;padding:0;border:0}
-#dvgc h1,#dvgc h2,#dvgc h3{font-family:Arial,Helvetica,sans-serif;font-weight:400;color:inherit;text-wrap:balance}
-#dvgc em{font-family:Georgia,"Times New Roman",serif;font-style:italic;color:var(--gold)}
-#dvgc .dv-in{max-width:1180px;margin:0 auto;padding-left:24px;padding-right:24px}
+#dvgc h1,#dvgc h2,#dvgc h3{font-family:Arial,Helvetica,sans-serif;font-weight:400;color:inherit;text-wrap:balance;text-transform:none;font-style:normal;word-spacing:normal}
+#dvgc em{text-transform:none;font-weight:400;font-family:Georgia,"Times New Roman",serif;font-style:italic;color:var(--gold)}
+#dvgc .dv-in{width:100%;max-width:1348px;margin:0 auto;padding-left:24px;padding-right:24px}
 #dvgc .dv-hero{background:var(--navy);color:var(--creme)}
 #dvgc .dv-hero .dv-in{padding-top:clamp(56px,8vw,104px);padding-bottom:clamp(56px,8vw,96px)}
-#dvgc h1{font-size:clamp(42px,7.2vw,92px);line-height:1.05;letter-spacing:-.026em;max-width:12em}
+#dvgc h1{font-size:clamp(42px,7.2vw,92px);line-height:1.05;letter-spacing:-.026em}
 #dvgc .dv-lead{font-size:clamp(18px,1.6vw,21px);max-width:34em;margin:26px 0 38px}
 #dvgc label{display:block;font-size:15px;font-weight:700;margin:0 0 8px;color:inherit}
 #dvgc .dv-row{display:flex;gap:12px;max-width:760px}
@@ -35,16 +35,15 @@
 #dvgc h2{font-size:clamp(30px,3.6vw,46px);line-height:1.13;letter-spacing:-.02em}
 #dvgc .dv-result h2{overflow-wrap:anywhere}
 #dvgc h2:focus{outline:none}
-#dvgc .dv-score{display:grid;grid-template-columns:minmax(230px,1fr) 2fr;gap:clamp(28px,5vw,72px);align-items:end;margin:32px 0 48px}
-#dvgc .dv-num{font-size:clamp(92px,12vw,148px);line-height:.9;letter-spacing:-.05em;font-variant-numeric:tabular-nums}
-#dvgc .dv-of{margin-top:14px}
-#dvgc .dv-result em{color:var(--amber)}
-#dvgc .dv-of em{display:block;font-size:26px;line-height:1.3}
-#dvgc .dv-bars{display:grid;gap:18px}
-#dvgc .dv-bars div{display:grid;grid-template-columns:1fr auto;gap:6px 16px}
-#dvgc .dv-bars dd{font-weight:700;font-variant-numeric:tabular-nums}
-#dvgc .dv-bars span{grid-column:1/-1;height:8px;background:var(--line)}
-#dvgc .dv-bars span i{display:block;height:100%;background:var(--navy)}
+#dvgc .dv-q{font-size:20px;margin-top:10px}
+#dvgc .dv-read{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(24px,3.5vw,48px);margin:36px 0 28px}
+#dvgc .dv-read>div{border-top:3px solid var(--c);padding-top:16px}
+#dvgc .dv-read dt{font-size:20px;font-weight:700}
+#dvgc .dv-read .dv-a{font-family:Georgia,"Times New Roman",serif;font-style:italic;font-size:clamp(46px,5.2vw,68px);line-height:1.12;letter-spacing:-.02em;color:var(--c);margin:4px 0 10px}
+#dvgc .dv-ja{--c:#27623f}
+#dvgc .dv-teils{--c:#8a5a00}
+#dvgc .dv-nein{--c:var(--red)}
+#dvgc .dv-total{margin-bottom:52px}
 #dvgc h3{font-size:22px;line-height:1.3;font-weight:700}
 #dvgc .dv-top{list-style:none;border-top:1px solid var(--line);margin:18px 0 0}
 #dvgc .dv-top li{display:grid;grid-template-columns:140px 1fr;gap:6px 24px;padding:20px 0;border-bottom:1px solid var(--line);margin:0}
@@ -52,6 +51,7 @@
 #dvgc .dv-top .dv-fail{color:var(--red)}
 #dvgc .dv-top b{display:block;font-size:19px;line-height:1.35}
 #dvgc .dv-top p{overflow-wrap:anywhere}
+#dvgc .dv-top .dv-who{font-size:15px;color:var(--soft)}
 #dvgc .dv-mail{background:var(--navy);color:var(--creme);padding:clamp(28px,4.5vw,56px);margin-top:44px}
 #dvgc .dv-result .dv-mail em{color:var(--gold)}
 #dvgc .dv-mail p.dv-t{margin:14px 0 26px;max-width:38em}
@@ -73,7 +73,7 @@
 #dvgc .dv-row{flex-direction:column}
 #dvgc .dv-row button{width:100%}
 #dvgc input[type=text],#dvgc input[type=email]{flex:none}
-#dvgc .dv-score,#dvgc .dv-cols,#dvgc .dv-faq{grid-template-columns:1fr}
+#dvgc .dv-read,#dvgc .dv-cols,#dvgc .dv-faq{grid-template-columns:1fr}
 #dvgc .dv-top li{grid-template-columns:1fr}
 #dvgc .dv-mail{margin-left:-24px;margin-right:-24px;padding-left:24px;padding-right:24px}
 }
@@ -99,10 +99,9 @@
 
 <section class="dv-result" id="dvgc-result" hidden><div class="dv-in">
   <h2 tabindex="-1" id="dvgc-head"></h2>
-  <div class="dv-score">
-    <div><div class="dv-num" id="dvgc-num"></div><p class="dv-of">von 100 Punkten <em id="dvgc-level"></em></p></div>
-    <dl class="dv-bars" id="dvgc-bars"></dl>
-  </div>
+  <p class="dv-q">Kann man Ihre Website gut lesen?</p>
+  <dl class="dv-read" id="dvgc-read"></dl>
+  <p class="dv-total">Gesamt: <b id="dvgc-num"></b> von 100 Punkten</p>
   <h3 id="dvgc-toph"></h3>
   <ul class="dv-top" id="dvgc-top"></ul>
 
@@ -127,16 +126,16 @@
       <a class="dv-btn" href="/anfrage/">Erstgespräch anfragen</a>
     </div>
   </div>
-  <p class="dv-small dv-note">Der Check prüft technische und inhaltliche Voraussetzungen. Er misst keine Google-Plätze und keine tatsächlichen Nennungen in KI-Antworten.</p>
+  <p class="dv-small dv-note">Andere KI-Suchen: Perplexity, Claude, Bing und Copilot. Der Check prüft Zugang und Verständlichkeit. Er misst keine Google-Plätze und keine tatsächlichen Nennungen in KI-Antworten. Eine Firewall kann einzelne Suchen zusätzlich blockieren, das sehen wir von außen nicht.</p>
   <button type="button" class="dv-again" id="dvgc-again">Andere Website prüfen</button>
 </div></section>
 
 <section class="dv-what"><div class="dv-in">
   <h2>Was wir prüfen</h2>
   <div class="dv-cols">
-    <div><h3>Technik</h3><p>Dürfen Suchmaschinen Ihre Seiten lesen? Wir prüfen Verschlüsselung, Sperren, Sitemap, Handy-Vorbereitung und Antwortzeit.</p></div>
-    <div><h3>Inhalt</h3><p>Ist klar, was Sie anbieten? Wir prüfen Titel, Beschreibungen, Überschriften, Texte, Bilder und Links.</p></div>
-    <div><h3>KI-Lesbarkeit</h3><p>Verstehen KI-Suchen, wer Sie sind? Wir prüfen Zugang für KI-Suchen, Firmendaten, Fragen und Referenzen.</p></div>
+    <div><h3>Google</h3><p>Darf Google Ihre Seiten lesen und zeigen? Wir prüfen Sperren, Titel, Beschreibungen, Handy-Vorbereitung und Antwortzeit.</p></div>
+    <div><h3>ChatGPT</h3><p>Hat die ChatGPT-Suche Zugang? Wir prüfen Sperren, lesbaren Text, Firmendaten und Antworten auf typische Kundenfragen.</p></div>
+    <div><h3>Andere KI-Suchen</h3><p>Kommen Perplexity, Claude, Bing und Copilot auf Ihre Website? Wir prüfen den Zugang und ob klar ist, wer Sie sind.</p></div>
   </div>
   <div class="dv-faq">
     <h2>Kurz erklärt</h2>
@@ -185,18 +184,17 @@
     reportId=d.id;
     $('head').textContent='Ergebnis für '+d.host;
     $('num').textContent=d.score;
-    $('level').textContent=d.level;
-    $('bars').textContent='';
-    d.groups.forEach(function(g){
-      var row=make('div'),bar=make('span'),fill=make('i');
-      fill.style.width=g.score+'%';bar.setAttribute('aria-hidden','true');bar.appendChild(fill);
-      row.append(make('dt',g.name),make('dd',g.score),bar);$('bars').appendChild(row);
+    $('read').textContent='';
+    d.answers.forEach(function(a){
+      var box=make('div',null,'dv-'+a.is);
+      box.append(make('dt',a.name),make('dd',a.word,'dv-a'),make('dd',a.why));
+      $('read').appendChild(box);
     });
     $('toph').textContent=!d.todo?'Keine offenen Punkte gefunden':d.todo===1?'Ein Punkt ist offen':d.todo<=3?'Diese Punkte sind offen':'Die 3 wichtigsten von '+d.todo+' offenen Punkten';
     $('top').textContent='';show($('top'),d.todo>0);
     d.top.forEach(function(t){
       var li=make('li'),box=make('div');
-      box.append(make('b',t.title),make('p',t.finding));
+      box.append(make('b',t.title),make('p',t.finding),make('p','Betrifft '+t.who,'dv-who'));
       li.append(make('strong',t.status==='fail'?'Zuerst ändern':'Verbessern',t.status==='fail'?'dv-fail':''),box);
       $('top').appendChild(li);
     });

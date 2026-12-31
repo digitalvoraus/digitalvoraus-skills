@@ -2,16 +2,21 @@
 /** Macht aus dem Ergebnis die Online-Vorschau, die E-Mail und das PDF. */
 class DVGC_Report {
 
-	const GROUPS = array( 'technik' => 'Technik', 'inhalt' => 'Inhalt', 'ki' => 'KI-Lesbarkeit' );
-	const HINT   = 'Der Check prüft technische und inhaltliche Voraussetzungen. Er misst keine Google-Plätze und keine tatsächlichen Nennungen in KI-Antworten.';
+	const NAMES  = array( 'google' => 'Google', 'chatgpt' => 'ChatGPT', 'andere' => 'Andere KI-Suchen' );
+	const WORDS  = array( 'ja' => 'Ja', 'teils' => 'Teilweise', 'nein' => 'Nein' );
+	const HINT   = 'Andere KI-Suchen: Perplexity, Claude, Bing und Copilot. Der Check prüft Zugang und Verständlichkeit. Er misst keine Google-Plätze und keine tatsächlichen Nennungen in KI-Antworten. Eine Firewall kann einzelne Suchen zusätzlich blockieren, das sehen wir von außen nicht.';
 
-	public static function level( $score ) {
-		return $score >= 80 ? 'Gute Basis' : ( $score >= 55 ? 'Ausbaufähig' : 'Viel Potenzial' );
+	/** Wen ein Punkt betrifft, als Text. */
+	private static function who( $check ) {
+		return 3 === count( $check['who'] ) ? 'Google, ChatGPT und andere' : implode( ' und ', array_map( function ( $w ) {
+			return 'andere' === $w ? 'andere KI-Suchen' : self::NAMES[ $w ];
+		}, $check['who'] ) );
 	}
 
-	private static function todo( $report ) {
-		return array_values( array_filter( $report['checks'], function ( $c ) {
-			return in_array( $c['status'], array( 'fail', 'warn' ), true );
+	/** Offene Punkte für Kunden. Mit $intern auch die nur internen. */
+	private static function todo( $report, $intern = false ) {
+		return array_values( array_filter( $report['checks'], function ( $c ) use ( $intern ) {
+			return ( $intern || ! $c['intern'] ) && in_array( $c['status'], array( 'fail', 'warn' ), true );
 		} ) );
 	}
 
@@ -21,24 +26,22 @@ class DVGC_Report {
 		} ) );
 	}
 
-	/** Sofort sichtbarer Teil: Punkte und 3 Probleme, ohne Lösungen. */
+	/** Sofort sichtbarer Teil: Antwort je Suche, Punkte und 3 Probleme, ohne Lösungen. */
 	public static function teaser( $report ) {
-		$todo   = self::todo( $report );
-		$groups = array();
-		foreach ( self::GROUPS as $k => $name ) {
-			$groups[] = array( 'name' => $name, 'score' => $report['score'][ $k ] );
+		$todo    = self::todo( $report );
+		$answers = array();
+		foreach ( $report['answers'] as $k => $a ) {
+			$answers[] = array( 'name' => self::NAMES[ $k ], 'is' => $a['is'], 'word' => self::WORDS[ $a['is'] ], 'why' => $a['why'] );
 		}
 		return array(
-			'host'   => $report['host'],
-			'pages'  => $report['pages'],
-			'score'  => $report['score']['alle'],
-			'level'  => self::level( $report['score']['alle'] ),
-			'groups' => $groups,
-			'top'    => array_map( function ( $c ) {
-				return array( 'status' => $c['status'], 'title' => $c['title'], 'finding' => $c['finding'] );
+			'host'    => $report['host'],
+			'pages'   => $report['pages'],
+			'score'   => $report['score'],
+			'answers' => $answers,
+			'top'     => array_map( function ( $c ) {
+				return array( 'status' => $c['status'], 'title' => $c['title'], 'finding' => $c['finding'], 'who' => self::who( $c ) );
 			}, array_slice( $todo, 0, 3 ) ),
-			'todo'   => count( $todo ),
-			'ok'     => count( self::done( $report ) ),
+			'todo'    => count( $todo ),
 		);
 	}
 
@@ -54,21 +57,27 @@ class DVGC_Report {
 			$file ? array( $file ) : array()
 		);
 		if ( $sent ) {
-			$todo = array_map( function ( $c ) {
-				return '- ' . $c['title'];
-			}, self::todo( $report ) );
+			$list = self::pdf_file( $report, true );
+			$todo = array();
+			foreach ( self::todo( $report, true ) as $i => $c ) {
+				$todo[] = ( $i + 1 ) . '. [' . self::prio( $c )[0] . '] ' . $c['title'];
+			}
+			$read = array();
+			foreach ( $report['answers'] as $k => $a ) {
+				$read[] = self::NAMES[ $k ] . ': ' . self::WORDS[ $a['is'] ];
+			}
 			wp_mail(
 				DVGC_EMPFAENGER,
-				'Neuer GEO-Check: ' . $host . ' (' . $report['score']['alle'] . '/100)',
+				'Neuer GEO-Check: ' . $host . ' (' . $report['score'] . '/100)',
 				"Website: $host\nE-Mail: $email\nKontakt erlaubt: " . ( $may_contact ? 'JA' : 'NEIN – nicht für Werbung anschreiben' )
-					. "\nPunkte: {$report['score']['alle']} von 100\n\nOffene Punkte:\n" . implode( "\n", $todo ),
+					. "\n\n" . implode( "\n", $read ) . "\nPunkte: {$report['score']} von 100\n\nTo-do nach Priorität (Details im Anhang):\n" . implode( "\n", $todo ),
 				array( $from, 'Reply-To: ' . $email ),
-				$file ? array( $file ) : array()
+				array_values( array_filter( array( $list, $file ) ) )
 			);
 		}
-		if ( $file ) {
-			wp_delete_file( $file );
-			@rmdir( dirname( $file ) );
+		foreach ( array_filter( array( $file, isset( $list ) ? $list : '' ) ) as $tmp ) {
+			wp_delete_file( $tmp );
+			@rmdir( dirname( $tmp ) );
 		}
 		return $sent;
 	}
@@ -78,17 +87,17 @@ class DVGC_Report {
 	public static function html( $report ) {
 		$f    = 'font-family:Arial,Helvetica,sans-serif;';
 		$todo = self::todo( $report );
-		$s    = $report['score'];
 		$rows = '';
 		foreach ( $todo as $i => $c ) {
 			$rows .= '<tr><td style="' . $f . 'padding:20px 0;border-top:1px solid #DDD5C7;color:#18243C;font-size:15px;line-height:22px">'
-				. '<div style="font-size:13px;color:#7A5B26;font-weight:bold">' . ( 'fail' === $c['status'] ? 'Zuerst ändern' : 'Verbessern' ) . ' · ' . self::GROUPS[ $c['group'] ] . '</div>'
+				. '<div style="font-size:13px;color:#7A5B26;font-weight:bold">' . ( 'fail' === $c['status'] ? 'Zuerst ändern' : 'Verbessern' ) . ' · Betrifft ' . self::who( $c ) . '</div>'
 				. '<div style="font-size:18px;line-height:25px;font-weight:bold;padding:2px 0 6px">' . ( $i + 1 ) . '. ' . esc_html( $c['title'] ) . '</div>'
 				. esc_html( $c['finding'] ) . '<div style="padding-top:8px"><strong>Was tun:</strong> ' . esc_html( $c['fix'] ) . '</div></td></tr>';
 		}
-		$groups = '';
-		foreach ( self::GROUPS as $k => $name ) {
-			$groups .= '<td style="' . $f . 'color:#F7F3EC;font-size:14px;padding-right:22px">' . $name . '<br><strong style="font-size:20px">' . $s[ $k ] . '</strong></td>';
+		$read = '';
+		foreach ( $report['answers'] as $k => $a ) {
+			$read .= '<tr><td style="' . $f . 'color:#F7F3EC;font-size:15px;line-height:22px;padding:14px 0;border-top:1px solid #46516A">'
+				. '<span style="font-size:17px">' . self::NAMES[ $k ] . ': </span><span style="font-family:Georgia,serif;font-style:italic;font-size:26px;line-height:32px;color:#C3A16A">' . self::WORDS[ $a['is'] ] . '</span><br>' . esc_html( $a['why'] ) . '</td></tr>';
 		}
 		$ok = implode( ' · ', array_map( function ( $c ) {
 			return esc_html( $c['title'] );
@@ -97,9 +106,9 @@ class DVGC_Report {
 			. '<table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td align="center" style="padding:24px 12px">'
 			. '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:620px">'
 			. '<tr><td style="background:#18243C;padding:32px 28px;' . $f . 'color:#F7F3EC"><div style="font-size:15px">Ihr Check für ' . esc_html( $report['host'] ) . '</div>'
-			. '<div style="font-size:46px;line-height:56px;font-weight:bold">' . $s['alle'] . ' <span style="font-size:20px;font-weight:normal">von 100 Punkten</span></div>'
-			. '<div style="font-family:Georgia,serif;font-style:italic;font-size:24px;color:#C3A16A;padding-bottom:18px">' . self::level( $s['alle'] ) . '</div>'
-			. '<table role="presentation" cellpadding="0" cellspacing="0"><tr>' . $groups . '</tr></table></td></tr>'
+			. '<div style="font-size:28px;line-height:36px;padding:6px 0 18px">Kann man Ihre Website gut lesen?</div>'
+			. '<table role="presentation" width="100%" cellpadding="0" cellspacing="0">' . $read . '</table>'
+			. '<div style="font-size:15px;border-top:1px solid #46516A;padding-top:14px">Gesamt: <strong>' . $report['score'] . ' von 100 Punkten</strong></div></td></tr>'
 			. '<tr><td style="background:#FFFFFF;padding:28px"><div style="' . $f . 'font-size:22px;line-height:30px;font-weight:bold;color:#18243C;padding-bottom:18px">'
 			. ( $todo ? 'Ihre Liste: ' . count( $todo ) . ( 1 === count( $todo ) ? ' Punkt' : ' Punkte' ) . ' zum Verbessern' : 'Keine offenen Punkte gefunden' ) . '</div>'
 			. '<table role="presentation" width="100%" cellpadding="0" cellspacing="0">' . $rows . '</table>'
@@ -113,14 +122,14 @@ class DVGC_Report {
 
 	/* ---------- PDF ---------- */
 
-	private static function pdf_file( $report ) {
+	private static function pdf_file( $report, $intern = false ) {
 		$dir = trailingslashit( get_temp_dir() ) . 'dvgc-' . wp_generate_password( 20, false );
 		if ( ! wp_mkdir_p( $dir ) ) {
 			return '';
 		}
-		$file = $dir . '/GEO-Check-' . preg_replace( '/[^a-z0-9.-]/', '', $report['host'] ) . '.pdf';
+		$file = $dir . ( $intern ? '/Todo-intern-' : '/GEO-Check-' ) . preg_replace( '/[^a-z0-9.-]/', '', $report['host'] ) . '.pdf';
 		try {
-			self::pdf( $report )->Output( 'F', $file );
+			( $intern ? self::todo_pdf( $report ) : self::pdf( $report ) )->Output( 'F', $file );
 			return $file;
 		} catch ( Throwable $e ) {
 			error_log( 'DV GEO-Check, PDF: ' . $e->getMessage() );
@@ -133,41 +142,98 @@ class DVGC_Report {
 		return false === $out ? mb_convert_encoding( $text, 'Windows-1252', 'UTF-8' ) : $out;
 	}
 
-	public static function pdf( $report ) {
+	/** Stufe für die interne Liste: Wort und Farbe. */
+	private static function prio( $c ) {
+		if ( 'fail' === $c['status'] && $c['weight'] >= 2 ) {
+			return array( 'Hoch', array( 200, 40, 40 ) );
+		}
+		return $c['weight'] >= 2 ? array( 'Mittel', array( 232, 135, 30 ) ) : array( 'Niedrig', array( 226, 190, 50 ) );
+	}
+
+	private static function new_pdf( $title ) {
 		if ( ! class_exists( 'FPDF' ) ) {
 			require_once dirname( __DIR__ ) . '/lib/fpdf.php';
 		}
 		require_once __DIR__ . '/class-dvgc-pdf.php';
 		$p = new DVGC_PDF();
-		$p->SetTitle( self::t( 'GEO- und SEO-Check ' . $report['host'] ) );
+		$p->SetTitle( self::t( $title ) );
+		return $p;
+	}
+
+	/** Interne Gesprächsliste: Priorität, Problem, Lösung. Geht nur an digital voraus. */
+	public static function todo_pdf( $report ) {
+		$p = self::new_pdf( 'To-do ' . $report['host'] );
+		$p->AliasNbPages();
+		$p->SetMargins( 20, 18, 20 );
+		$p->SetAutoPageBreak( true, 24 );
+		$p->AddPage();
+		$p->SetTextColor( 24, 36, 60 );
+		$p->SetFont( 'Helvetica', 'B', 18 );
+		$p->Cell( 0, 9, self::t( 'To-do: ' . $report['host'] ), 0, 1 );
+		$p->SetFont( 'Helvetica', '', 10.5 );
+		$read = array();
+		foreach ( $report['answers'] as $k => $a ) {
+			$read[] = self::NAMES[ $k ] . ': ' . self::WORDS[ $a['is'] ];
+		}
+		$p->MultiCell( 0, 5.5, self::t( 'Intern, für das Gespräch. ' . $report['date'] . ' · ' . $report['score'] . ' von 100 Punkten' . "\n" . implode( '  ·  ', $read ) ), 0, 'L' );
+		$p->Ln( 4 );
+		$p->row( null, 'Prio', '', 'Problem', '', self::t( 'Was tun' ) );
+		foreach ( self::todo( $report, true ) as $i => $c ) {
+			$prio = self::prio( $c );
+			$p->row( $prio[1], ( $i + 1 ) . '', $prio[0], self::t( $c['title'] ), self::t( $c['finding'] . ( $c['pages'] ? "\n" . implode( "\n", $c['pages'] ) : '' ) ), self::t( $c['fix'] ) );
+		}
+		if ( ! self::todo( $report, true ) ) {
+			$p->row( null, '', '', 'Keine offenen Punkte gefunden', '', '' );
+		}
+		$p->Ln( 8 );
+		$p->manual( self::t( 'Vor dem Gespräch von Hand prüfen' ), array_map( array( __CLASS__, 't' ), array(
+			'Firmenname googeln: Erscheint die Website? Gibt es ein Google-Unternehmensprofil?',
+			'ChatGPT nach der Leistung und Region fragen: Wird die Firma genannt?',
+			'Einträge in Branchenverzeichnissen (Herold, Clutch, OMR): vorhanden und aktuell?',
+			'Alte Domain oder zweite Website mit gleichen Inhalten?',
+			'Referenzen mit Zahlen: vorhanden und auf der richtigen Website?',
+			'Zugang zur Google Search Console anfragen.',
+		) ) );
+		return $p;
+	}
+
+	public static function pdf( $report ) {
+		$p = self::new_pdf( 'GEO- und SEO-Check ' . $report['host'] );
 		$p->AliasNbPages();
 		$p->SetMargins( 20, 20, 20 );
 		$p->SetAutoPageBreak( true, 24 );
 		$p->AddPage();
-		$s = $report['score'];
 
 		$p->SetFillColor( 24, 36, 60 );
-		$p->Rect( 0, 0, 210, 84, 'F' );
+		$p->Rect( 0, 0, 210, 112, 'F' );
 		$p->SetTextColor( 247, 243, 236 );
 		$p->SetFont( 'Helvetica', '', 12 );
 		$p->SetXY( 20, 18 );
 		$p->Cell( 0, 7, self::t( 'GEO- und SEO-Check für ' . $report['host'] ), 0, 1 );
-		$p->SetFont( 'Helvetica', 'B', 40 );
-		$p->Cell( 0, 19, $s['alle'] . ' / 100', 0, 1 );
-		$p->SetFont( 'Times', 'I', 20 );
-		$p->SetTextColor( 195, 161, 106 );
-		$p->Cell( 0, 10, self::t( self::level( $s['alle'] ) ), 0, 1 );
-		$p->SetTextColor( 247, 243, 236 );
-		$x = 20;
-		foreach ( self::GROUPS as $k => $name ) {
-			$p->SetXY( $x, 62 );
+		$p->SetFont( 'Helvetica', '', 23 );
+		$p->Cell( 0, 13, self::t( 'Kann man Ihre Website gut lesen?' ), 0, 1 );
+		$y = 43;
+		foreach ( $report['answers'] as $k => $a ) {
+			$p->SetDrawColor( 70, 81, 106 );
+			$p->Line( 20, $y, 190, $y );
+			$p->SetTextColor( 247, 243, 236 );
+			$p->SetFont( 'Helvetica', 'B', 11 );
+			$p->SetXY( 20, $y + 3 );
+			$p->Cell( 42, 10, self::t( self::NAMES[ $k ] ) );
+			$p->SetTextColor( 195, 161, 106 );
+			$p->SetFont( 'Times', 'I', 21 );
+			$p->Cell( 36, 10, self::WORDS[ $a['is'] ] );
+			$p->SetTextColor( 247, 243, 236 );
 			$p->SetFont( 'Helvetica', '', 10 );
-			$p->Cell( 50, 5, self::t( $name ), 0, 2 );
-			$p->SetFont( 'Helvetica', 'B', 15 );
-			$p->Cell( 50, 8, (string) $s[ $k ] );
-			$x += 50;
+			$p->SetXY( 98, $y + 4 );
+			$p->MultiCell( 92, 4.6, self::t( $a['why'] ), 0, 'L' );
+			$y += 18;
 		}
-		$p->SetXY( 20, 94 );
+		$p->Line( 20, $y, 190, $y );
+		$p->SetXY( 20, $y + 3 );
+		$p->SetFont( 'Helvetica', 'B', 11 );
+		$p->Cell( 0, 7, 'Gesamt: ' . $report['score'] . ' von 100 Punkten' );
+		$p->SetXY( 20, 120 );
 		$p->SetTextColor( 24, 36, 60 );
 		$todo = self::todo( $report );
 		$p->SetFont( 'Helvetica', 'B', 17 );
@@ -175,7 +241,7 @@ class DVGC_Report {
 		$p->Ln( 2 );
 		foreach ( $todo as $i => $c ) {
 			$p->item(
-				self::t( ( 'fail' === $c['status'] ? 'Zuerst ändern' : 'Verbessern' ) . ' · ' . self::GROUPS[ $c['group'] ] ),
+				self::t( ( 'fail' === $c['status'] ? 'Zuerst ändern' : 'Verbessern' ) . ' · Betrifft ' . self::who( $c ) ),
 				self::t( ( $i + 1 ) . '. ' . $c['title'] ),
 				self::t( $c['finding'] ),
 				self::t( 'Was tun: ' . $c['fix'] )
